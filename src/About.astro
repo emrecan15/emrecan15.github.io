@@ -1,0 +1,77 @@
+---
+import Skills from "./Skills.astro";
+import { pathFor, role } from "./data";
+const { tr } = Astro.props as { tr: boolean };
+const t = (a: string, b: string) => (tr ? b : a);
+---
+
+<div class="bio split">
+  <div>
+    <h1>{t("About me", "Hakkımda")}</h1>
+    <strong>{role[tr ? 1 : 0]}</strong>
+  </div>
+  <div>
+    <p>
+      {t(
+        "I'm a Computer Engineering student at Beykoz University, pursuing my degree in English. My primary focus is backend development with Java and Spring Boot, and I aim to build my career as a backend developer.",
+        "Beykoz Üniversitesi'nde İngilizce Bilgisayar Mühendisliği eğitimi alıyorum. Yazılım geliştirme alanında ağırlıklı olarak Java ve Spring Boot üzerine çalışıyor, kariyerimi backend geliştiricisi olarak ilerletmeyi hedefliyorum.",
+      )}
+    </p>
+    <p>
+      {t(
+        "I enjoy putting what I learn into practice by developing personal projects. Alongside backend development, I'm interested in database management, software architecture, API design and software testing. I also develop open-source desktop applications that address everyday needs.",
+        "Öğrendiğim teknolojileri kişisel projeler geliştirerek pekiştirmeyi seviyorum. Backend geliştirmenin yanı sıra veritabanı yönetimi, yazılım mimarisi, API tasarımı ve yazılım testleriyle ilgileniyorum. Ayrıca günlük hayatta ihtiyaç duyduğum araçları açık kaynaklı masaüstü uygulamalarına dönüştürüyorum.",
+      )}
+    </p>
+    <p>
+      {t(
+        "I'm continuously expanding my technical knowledge and applying it to real-world projects.",
+        "Kendimi farklı teknolojilerle geliştirmeye ve öğrendiklerimi gerçek projelerde uygulamaya devam ediyorum.",
+      )}
+    </p>
+  </div>
+</div>
+<section class="split">
+  <h2>{t("Education", "Eğitim")}</h2>
+  <div class="timeline">
+    <article>
+      <h3>{t("Beykoz University", "Beykoz Üniversitesi")}</h3>
+      <p>
+        {t(
+          "Computer Engineering (English) · In progress",
+          "Bilgisayar Mühendisliği (İngilizce) · Devam ediyor",
+        )}
+      </p>
+      <a href={pathFor("nodeglide", tr)}>{t("Graduation project", "Bitirme projesi")} · NodeGlide</a>
+    </article>
+    <article>
+      <h3>{t("Associate degree", "Ön lisans")}</h3>
+      <a href={pathFor("car-rental", tr)}>
+        {t("Graduation project · Car Rental Automation", "Bitirme projesi · Araç Kiralama Otomasyonu")}
+      </a>
+    </article>
+  </div>
+</section>
+<section class="split">
+  <h2>{t("Experience", "Deneyim")}</h2>
+  <div class="timeline">
+    <article>
+      <h3>Coiltech Machine</h3>
+      <p>{t("Software Department Intern · 1.5 months", "Yazılım Departmanı Stajyeri · 1,5 ay")}</p>
+    </article>
+    <article>
+      <h3>{t("Maltepe Municipality", "Maltepe Belediyesi")}</h3>
+      <p>{t("IT Department Intern · 9 months", "Bilgi İşlem Stajyeri · 9 ay")}</p>
+      <p>
+        {t(
+          "I helped users troubleshoot hardware, software and network problems. I also supported spare parts inventory and procurement.",
+          "Kullanıcılara donanım, yazılım ve ağ sorunlarının çözümünde destek verdim. Yedek parça takibi ve satın alma süreçlerine yardımcı oldum.",
+        )}
+      </p>
+    </article>
+  </div>
+</section>
+<section>
+  <h2>{t("Technical skills", "Teknik beceriler")}</h2>
+  <Skills tr={tr} />
+</section>

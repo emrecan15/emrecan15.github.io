@@ -1,0 +1,47 @@
+---
+import { Download, ArrowUpRight } from "@lucide/astro";
+import { latest } from "./releases";
+import { source, type Project } from "./data";
+interface Props {
+  p: Project;
+  tr: boolean;
+}
+const { p, tr } = Astro.props;
+const r = await latest(p);
+const t = (a: string, b: string) => (tr ? b : a);
+---
+
+<div class="download">
+  <strong>
+    {p.system}
+    {r.version && " · " + r.version}
+  </strong>
+  {!r.setup && !r.portable && (
+    <p>
+      {r.status === "missing"
+        ? t("No stable release has been published yet.", "Henüz kararlı sürüm yayımlanmadı.")
+        : t("Check GitHub for available packages.", "Mevcut paketler için GitHub’a bakın.")}
+    </p>
+  )}
+  <div class="buttons">
+    {r.setup && (
+      <a class="primary" href={r.setup}>
+        <Download size={17} />
+        {t("Windows installer", "Windows yükleyicisi")}
+      </a>
+    )}
+    {r.portable && <a href={r.portable}>{t("Portable ZIP", "Taşınabilir ZIP")}</a>}
+  </div>
+  <div class="flex flex-wrap gap-x-5 gap-y-2">
+    {r.notes && <a href={r.notes}>{t("Release notes", "Sürüm notları")}</a>}
+    {r.checksum && <a href={r.checksum}>SHA-256</a>}
+    <a href={source(p) + "/releases"}>
+      {t("Releases", "Sürümler")}
+      <ArrowUpRight size={14} />
+    </a>
+    <a href={source(p)}>
+      GitHub
+      <ArrowUpRight size={14} />
+    </a>
+  </div>
+</div>

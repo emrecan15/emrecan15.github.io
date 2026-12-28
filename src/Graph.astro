@@ -1,0 +1,48 @@
+---
+import { FileText, GitFork, Terminal, Check, Layers, Database } from "@lucide/astro";
+---
+
+<div class="graph" aria-hidden="true">
+  <svg viewBox="0 0 540 244" fill="none" stroke-width="1.6">
+    <g stroke="#a4ba69">
+      <path d="M0 122H152Q172 122 172 102V80Q172 60 192 60H345Q365 60 365 80V102Q365 122 385 122H540" />
+      <path d="M130 122H152Q172 122 172 142V164Q172 184 192 184H345Q365 184 365 164V142Q365 122 385 122H450" />
+      <path d="M140 122H410" stroke-dasharray="4 6" opacity=".63" />
+    </g>
+    {[
+      [172, 97],
+      [365, 150],
+      [213, 184],
+      [323, 60],
+    ].map(([x, y]) => (
+      <circle cx={x} cy={y} r="3.5" fill="#d5fa79" />
+    ))}
+    {[FileText, Layers, GitFork, Database, Terminal, Check].map((Icon, j) => {
+      const [x, y] = [
+        [87, 122],
+        [232, 60],
+        [286, 122],
+        [232, 184],
+        [438, 122],
+        [314, 60],
+      ][j];
+      const size = j === 2 ? 60 : j === 5 ? 27 : 44;
+      return (
+        <g transform={"translate(" + x + " " + y + ")"}>
+          <rect
+            x={-size / 2}
+            y={-size / 2}
+            width={size}
+            height={size}
+            rx={size * 0.24}
+            fill={j === 2 ? "#c8ec62" : "#22271d"}
+            stroke={j === 2 ? "#def78c" : "#646c50"}
+          />
+          <g transform={"translate(" + -size / 4 + " " + -size / 4 + ")"}>
+            <Icon size={size / 2} color={j === 2 ? "#172110" : "#d5ea9d"} />
+          </g>
+        </g>
+      );
+    })}
+  </svg>
+</div>

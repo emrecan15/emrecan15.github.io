@@ -10,4 +10,6 @@ Use Node.js 24. Run `npm ci` and `npm run dev`. Before pushing, run `npm run for
 
 GitHub Actions publishes `dist/` to GitHub Pages on pushes to main, manual runs and daily at 04:21 UTC. Keep Settings → Pages → Source set to GitHub Actions. Desktop pages use GitHub’s public latest release at build time. When unavailable they link to Releases.
 
-Edit `src/data.ts` to update both languages. The first three entries appear on the homepage. Each published entry generates two routes and sitemap entries. Add approved WebP images and a 1200 × 630 share JPEG named `share-<slug>.jpg` under `public/` for illustrated projects. Review the generated pages in both languages before publishing.
+Edit `src/data.ts` for bilingual projects and verified certificates. Only set `repo` for public repositories. The first two projects have custom artwork in `src/Card.astro`. Each entry generates two routes and sitemap entries. For illustrated projects, add approved WebP images and a 1200 × 630 JPEG named `share-<slug>.jpg` under `public/`.
+
+Technology icons use [Devicon](https://devicon.dev/) under the [MIT license](public/icons/LICENSE.txt).

@@ -1,119 +1,191 @@
 ---
-import { Download, ArrowLeft, Check, ArrowUpRight } from "@lucide/astro";
-import GitHub from "./GitHub.astro";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import Download from "./Download.astro";
+import Graph from "./Graph.astro";
+import Gallery from "./Gallery.astro";
 import { categories, pathFor, source, type Project } from "./data";
-import type { latest } from "./releases";
+import { latest } from "./releases";
 interface Props {
   p: Project;
   tr: boolean;
-  release?: Awaited<ReturnType<typeof latest>>;
 }
-const { p, tr, release: r } = Astro.props;
+const { p, tr } = Astro.props;
 const i = tr ? 1 : 0;
-const t = (en: string, turkish: string) => (tr ? turkish : en);
+const node = p.slug === "nodeglide",
+  movie = p.slug === "moviva";
+const app = p.category === 1 && p.repo;
+const t = (a: string, b: string) => (tr ? b : a);
+const release = app ? await latest(p) : undefined;
+const technical = node
+  ? [
+      [
+        "Java & Spring Boot",
+        t(
+          "The planned backend organizes requirements, tasks and dependencies. Spring Data JPA maps the records to PostgreSQL, with Flyway for schema changes.",
+          "Planlanan backend gereksinimleri, görevleri ve bağımlılıkları düzenler. Kayıtlar Spring Data JPA üzerinden PostgreSQL’e aktarılır. Şema değişiklikleri için Flyway öngörülüyor.",
+        ),
+      ],
+      [
+        "Next.js & React Flow",
+        t(
+          "The interface design uses React and TypeScript to let developers inspect a task in the context of the whole dependency graph.",
+          "React ve TypeScript ile tasarlanan arayüzde geliştiricilerin bir görevi tüm bağımlılık grafiği içinde inceleyebilmesi hedefleniyor.",
+        ),
+      ],
+      [
+        t("Model and repository integration", "Model ve depo entegrasyonu"),
+        t(
+          "The design targets local inference with Ollama and OpenAI-compatible providers. GitHub integration is intended to connect planning with repository work.",
+          "Tasarım, Ollama ile yerel model çalıştırmayı ve OpenAI uyumlu sağlayıcıları desteklemeyi hedefliyor. GitHub entegrasyonuyla planlamanın depodaki çalışmalara bağlanması amaçlanıyor.",
+        ),
+      ],
+    ]
+  : [
+      [
+        "Spring Security & JWT",
+        t(
+          "Spring Security authenticates REST requests with JWTs. Role checks restrict actions, while the service layer checks ownership before a user changes a comment, recommendation or list.",
+          "Spring Security, REST isteklerinde JWT ile kimlik doğrular. Roller işlemleri sınırlar. Servis katmanı yorum, öneri veya liste değişikliğinden önce kaydın kime ait olduğunu denetler.",
+        ),
+      ],
+      [
+        "PostgreSQL & TMDB",
+        t(
+          "When a member recommends a film, the backend fetches its details and credits from TMDB and stores a local copy in PostgreSQL through Spring Data JPA and Hibernate.",
+          "Bir kullanıcı film önerdiğinde backend, TMDB’den film ve ekip bilgilerini alır. Spring Data JPA ve Hibernate ile PostgreSQL’e yerel bir kopya kaydeder.",
+        ),
+      ],
+      [
+        "Redis",
+        t(
+          "The API limits requests both globally and by endpoint. Redis holds the counters so the application can apply separate limits to different operations.",
+          "API, hem genel hem uç nokta bazında istek sınırları uygular. Redis’te tutulan sayaçlar işlemlere farklı sınırlar koymayı sağlar.",
+        ),
+      ],
+      [
+        "JUnit 5 & Mockito",
+        t(
+          "Unit tests cover creating, reading, updating and deleting movie lists, including the ownership rules that protect them. Docker Compose runs the frontend, API and data services together.",
+          "Birim testleri film listelerinin oluşturulmasını, okunmasını, güncellenmesini, silinmesini ve sahiplik kurallarını kapsar. Docker Compose arayüzü, API’yi ve veri servislerini birlikte çalıştırır.",
+        ),
+      ],
+    ];
 ---
 
-<a class="link" href={pathFor("projects", tr)}>
+<a class="link back" href={pathFor("projects", tr)}>
   <ArrowLeft size={17} />
   {t("Projects", "Projeler")}
 </a>
-<div class="product">
+<div class:list={["productIntro", (node || movie || app) && "split"]}>
   <div>
-    <small>
-      {categories[p.category][i]} {r?.version && " · " + r.version}
-    </small>
-    <h1>{p.name}</h1>
-    <p class="intro">{p.summary[i]}</p>
-    {p.slug === "penflow" && (
-      <p class="mt-4">
-        {t(
-          "Looking for an open-source Epic Pen alternative? PenFlow is a free screen drawing tool built with WPF and the Windows pointer APIs.",
-          "Epic Pen’e açık kaynaklı bir alternatif arıyorsanız PenFlow, WPF ve Windows işaretçi API’leri ile geliştirilmiş ücretsiz bir ekran çizim aracıdır.",
-        )}
-      </p>
-    )}
-    <div class="actions">
-      {r?.setup && (
-        <a class="btn primary" href={r.setup}>
-          <Download size={19} />
-          {t("Download for Windows", "Windows için indir")}
-        </a>
-      )}
-      {r?.portable && (
-        <a class="btn" href={r.portable}>
-          {t("Portable ZIP", "Taşınabilir ZIP")}
-        </a>
-      )}
-      <a class:list={["btn", !r?.setup && "primary"]} href={source(p)}>
-        <GitHub />
-        {t("View source", "Kaynak kodu")}
-      </a>
+    <div class="meta">
+      {categories[p.category][i]}
+      {p.status && <span>{p.status[i]}</span>}
     </div>
-    {r && (
-      <div class="mt-5 text-sm">
-        {!r.setup && !r.portable && (
-          <p>
-            {r.status === "missing"
-              ? t("No stable release published yet.", "Henüz kararlı sürüm yayımlanmadı.")
-              : t("Check GitHub for current downloads.", "Güncel indirmeler için GitHub’a bakın.")}
-          </p>
-        )}
-        <div class="flex gap-4 flex-wrap mt-2">
-          {r.notes && (
-            <a class="link" href={r.notes}>
-              {t("Release notes", "Sürüm notları")}
-            </a>
-          )}
-          {r.checksum && (
-            <a class="link" href={r.checksum}>
-              SHA-256
-            </a>
-          )}
-          <a href={source(p) + "/releases"} class="link">
-            {t("All releases", "Tüm sürümler")}
-            <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </div>
+    <h1>{p.name}</h1>
+    <p class="lead">{p.summary[i]}</p>
+    {app ? (
+      <Download p={p} tr={tr} />
+    ) : p.repo ? (
+      <a class="link" href={source(p)}>
+        GitHub <ArrowUpRight size={17} />
+      </a>
+    ) : (
+      p.category === 1 && (
+        <p>{t("No public download available.", "Herkese açık indirme bağlantısı bulunmuyor.")}</p>
+      )
     )}
   </div>
-  {p.images.length > 0 && (
-    <a class:list={["showcase", p.slug]} href={"/" + p.images[0][0] + ".webp"}>
+  {node ? (
+    <Graph />
+  ) : movie || app ? (
+    <a href="#screens" class:list={["cover", p.slug]}>
       <img src={"/" + p.images[0][0] + ".webp"} alt={p.images[0][i + 1]} />
     </a>
-  )}
+  ) : null}
 </div>
-<section class="details">
-  <div>
-    <h2>{t("Key features", "Öne çıkan özellikler")}</h2>
-    <ul>
-      {p.features.map((f) => (
-        <li>
-          <Check size={19} />
-          {f[i]}
-        </li>
-      ))}
-    </ul>
-    <h3>{t("Built with", "Teknolojiler")}</h3>
-    <div class="tags">
-      {p.stack.map((x) => (
-        <span>{x}</span>
-      ))}
+{node && (
+  <section class="split">
+    <h2>{t("Why NodeGlide?", "Neden NodeGlide?")}</h2>
+    <p>
+      {t(
+        "A coding agent can start a task before its prerequisites exist. If a screen depends on an API contract, for example, the contract needs a place in the plan. I’m exploring how to make these decisions visible before execution.",
+        "Bir kodlama ajanı, ön koşullar hazır olmadan göreve başlayabilir. Örneğin bir ekran belirli bir API sözleşmesine bağlıysa önce bu sözleşmeyi plana eklemek gerekir. Bu kararları uygulama öncesinde görünür kılmanın yollarını araştırıyorum.",
+      )}
+    </p>
+  </section>
+)}
+{movie && (
+  <section>
+    <h2>{t("Request flow", "İstek akışı")}</h2>
+    <div class="flow" dir="ltr">
+      Next.js <span>→</span> Spring Boot REST API <span>→</span> PostgreSQL
     </div>
-    {p.license && (
-      <p class="mt-5">
-        {t("License", "Lisans")} ·{" "}
-        <a class="link" href={source(p) + "/blob/HEAD/LICENSE"}>
-          {p.license}
-        </a>
-      </p>
-    )}
+    <p>
+      {t(
+        "Redis handles rate limiting. TMDB supplies film metadata.",
+        "Redis istekleri sınırlar. Film bilgileri TMDB’den gelir.",
+      )}
+    </p>
+  </section>
+)}
+<section class="split details">
+  <div>
+    <h2>
+      {node ? t("Proposed planning pipeline", "Planlanan iş akışı") : t("How it works", "Nasıl çalışır?")}
+    </h2>
+    <ol>
+      {p.features.map((f) => (
+        <li>{f[i]}</li>
+      ))}
+    </ol>
   </div>
   <div>
-    <h2>{t("Getting started", "Başlarken")}</h2>
-    <strong>{p.system}</strong>
+    <h2>{t("Technology stack", "Teknolojiler")}</h2>
+    <div class="tags">
+      {p.stack.map((s) => (
+        <span>{tr && s === "OpenAI-compatible API" ? "OpenAI uyumlu API" : s}</span>
+      ))}
+    </div>
+    {p.system && !app && <p>{p.system}</p>}
+    {p.license && (
+      <a class="link" href={source(p) + "/blob/HEAD/LICENSE"}>
+        {p.license} {t("license", "lisansı")}
+      </a>
+    )}
+  </div>
+</section>
+{(node || movie) && (
+  <section>
+    <h2>
+      {node
+        ? t("Architecture under development", "Geliştirilen mimari")
+        : t("Backend engineering", "Backend geliştirme")}
+    </h2>
+    {technical.map(([name, info]) => (
+      <div class="entry">
+        <h3>{name}</h3>
+        <p>{info}</p>
+      </div>
+    ))}
+  </section>
+)}
+{p.images.length > 0 && (
+  <div id="screens">
+    <Gallery p={p} tr={tr} />
+  </div>
+)}
+{p.setup.length > 0 && (
+  <section class="split">
+    <div>
+      <h2>{t("Getting started", "Başlarken")}</h2>
+      <a class="link" href={source(p) + "#readme"}>
+        {t("Project guide", "Proje kılavuzu")}
+        <ArrowUpRight size={16} />
+      </a>
+    </div>
     <ol>
-      {p.slug === "penflow" && r?.setup && (
+      {p.slug === "penflow" && release?.setup && (
         <li>
           {t(
             "Run the installer or extract the portable archive and launch penflow.exe.",
@@ -125,27 +197,5 @@ const t = (en: string, turkish: string) => (tr ? turkish : en);
         <li>{s[i]}</li>
       ))}
     </ol>
-    <a class="link" href={source(p) + "#readme"}>
-      {t("Project guide", "Proje kılavuzu")}
-      <ArrowUpRight size={16} />
-    </a>
-  </div>
-</section>
-{p.images.length > 1 && (
-  <section>
-    <h2>{t("Screenshots", "Ekran görüntüleri")}</h2>
-    <div class="shots">
-      {p.images.slice(1).map(([name, en, tu]) => (
-        <a href={"/" + name + ".webp"}>
-          <img
-            loading="lazy"
-            width={name === "toolbar" ? 53 : name === "pen" ? 280 : name === "home" ? 1897 : 694}
-            height={name === "toolbar" ? 767 : name === "pen" ? 460 : name === "home" ? 909 : 464}
-            src={"/" + name + ".webp"}
-            alt={t(en, tu)}
-          />
-        </a>
-      ))}
-    </div>
   </section>
 )}

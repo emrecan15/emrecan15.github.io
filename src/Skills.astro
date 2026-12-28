@@ -1,0 +1,89 @@
+---
+import { Database, Route, FlaskConical } from "@lucide/astro";
+interface Props {
+  tr: boolean;
+  short?: boolean;
+}
+const { tr, short } = Astro.props;
+const groups: [string, string, string[]][] = [
+  [
+    "Backend development",
+    "Backend geliştirme",
+    ["Java", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "REST APIs"],
+  ],
+  [
+    "Frontend development",
+    "Frontend geliştirme",
+    ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Bootstrap"],
+  ],
+  ["Databases", "Veritabanları", ["PostgreSQL", "MySQL", "Microsoft SQL Server", "Redis", "SQLite", "H2"]],
+  ["Desktop development", "Masaüstü geliştirme", ["C#", ".NET", "WPF", "JavaFX", "Windows Forms"]],
+  [
+    "DevOps & development tools",
+    "DevOps ve geliştirme araçları",
+    ["Git", "GitHub", "GitHub Actions", "Docker", "Docker Compose", "Maven", "Flyway"],
+  ],
+  [
+    "Testing & API documentation",
+    "Test ve API dokümantasyonu",
+    ["JUnit", "Unit Testing", "Swagger", "OpenAPI"],
+  ],
+];
+const icons: Record<string, string> = {
+  "Spring Boot": "spring",
+  "Spring Security": "spring",
+  "Spring Data JPA": "spring",
+  HTML: "html5",
+  CSS: "css3",
+  "C#": "csharp",
+  ".NET": "dotnetcore",
+  WPF: "windows11",
+  JavaFX: "java",
+  "Windows Forms": "windows11",
+  "Docker Compose": "docker",
+};
+const selected = [["", "", ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Docker"]]];
+---
+
+<div class:list={["skills", short && "selected"]}>
+  {(short ? (selected as typeof groups) : groups).map(([en, tu, group]) => (
+    <div class="entry">
+      {!short && <h3>{tr ? tu : en}</h3>}
+      <div class="skillList">
+        {group.map((name) => {
+          const symbol = icons[name] || name.toLowerCase().replace(/[ .]/g, "");
+          const Icon =
+            name === "H2"
+              ? Database
+              : name === "Unit Testing"
+                ? FlaskConical
+                : name === "REST APIs"
+                  ? Route
+                  : null;
+          return (
+            <span>
+              {Icon ? (
+                <Icon size={21} />
+              ) : (
+                <img
+                  src={"/icons/" + symbol + ".svg"}
+                  alt=""
+                  width="23"
+                  height="23"
+                  loading="lazy"
+                  class={symbol}
+                />
+              )}
+              {tr && name === "Unit Testing"
+                ? "Birim testi"
+                : tr && name === "REST APIs"
+                  ? "REST API’leri"
+                  : name}
+              {["JavaFX", "Windows Forms"].includes(name) && (tr ? " (temel)" : " (foundational)")}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+</div>

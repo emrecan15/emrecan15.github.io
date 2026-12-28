@@ -1,20 +1,24 @@
 ---
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Globe,
-  Moon,
-  Sun,
-  Menu,
-  Server,
-  Database,
-  Monitor,
-  PenLine,
-} from "@lucide/astro";
-import GitHub from "../GitHub.astro";
+import { ArrowRight, ArrowUpRight, Globe, MapPin, Moon, Sun, Menu, ArrowUp } from "@lucide/astro";
+import Social from "../Social.astro";
+import Skills from "../Skills.astro";
 import Product from "../Product.astro";
+import About from "../About.astro";
+import Download from "../Download.astro";
 import Card from "../Card.astro";
-import { routes, projects, pathFor, github, categories } from "../data";
+import {
+  pages,
+  routes,
+  projects,
+  pathFor,
+  github,
+  linkedin,
+  role,
+  intro,
+  categories,
+  software,
+  certificates,
+} from "../data";
 import { latest } from "../releases";
 import "@fontsource-variable/inter";
 import "../style.css";
@@ -34,44 +38,47 @@ const url = (s: string) => pathFor(s, tr);
 const absolute = (s: string) => new URL(s, Astro.site).href;
 const canonical = absolute(url(slug));
 const p = projects.find((x) => x.slug === slug);
-const release = p?.category === 1 ? await latest(p) : undefined;
-const about = slug === "about",
-  gallery = slug === "projects",
-  home = !slug;
-const nav = [t("Home", "Ana sayfa"), t("Projects", "Projeler"), t("About", "Hakkımda")];
-const title = p
-  ? p.name + " – " + p.title[i] + " | Emre Can"
-  : home
-    ? t(
-        "Emre Can – Java Backend Developer & Computer Engineering Student",
-        "Emre Can – Java Backend Geliştiricisi ve Bilgisayar Mühendisliği Öğrencisi",
-      )
-    : gallery
-      ? t("Software projects", "Yazılım projeleri") + " | Emre Can"
-      : nav[2] + " | Emre Can";
-const description = p
-  ? p.summary[i]
-  : gallery
-    ? t(
-        "Explore Java and Spring Boot projects, Windows downloads and machine learning experiments by Emre Can.",
-        "Emre Can’ın Java ve Spring Boot projelerini, Windows uygulamalarını ve makine öğrenmesi çalışmalarını keşfedin.",
-      )
-    : about
-      ? t(
-          "Get to know Emre Can, a Computer Engineering student focused on Java, software architecture and relational databases.",
-          "Java, yazılım mimarisi ve ilişkisel veritabanları üzerine çalışan bilgisayar mühendisliği öğrencisi Emre Can’ı tanıyın.",
-        )
-      : t(
-          "Emre Can builds Java REST APIs with Spring Boot and open-source Windows apps for screen annotation and brightness control.",
-          "Emre Can, Spring Boot ile Java REST API’leri ve Windows için açık kaynaklı ekran çizim ve parlaklık uygulamaları geliştiriyor.",
-        );
-const share = absolute("/share-" + (p?.images.length ? p.slug : "emre") + ".jpg");
+const release = p?.category === 1 && p.repo ? await latest(p) : undefined;
+const home = !slug,
+  gallery = slug === "projects";
+const nav = tr
+  ? ["Ana Sayfa", "Hakkımda", "Projeler", "Yazılımlar", "Sertifikalar", "İletişim"]
+  : ["Home", "About", "Projects", "Software", "Certificates", "Contact"];
+const summaries = [
+  intro[i],
+  t(
+    "My education at Beykoz University, software and IT internships, and experience with Java and Spring Boot.",
+    "Beykoz Üniversitesi’ndeki eğitimim, yazılım ve bilgi işlem stajlarım, Java ve Spring Boot deneyimim.",
+  ),
+  t(
+    "Explore NodeGlide, Moviva, Windows applications and academic projects by Emre Can.",
+    "Emre Can’ın NodeGlide, Moviva, Windows uygulamaları ve akademik projelerini keşfedin.",
+  ),
+  t(
+    "Find Windows installers, portable downloads, release notes and checksums for Emre Can’s public desktop software.",
+    "Emre Can’ın Windows uygulamaları için yükleyicilere, taşınabilir paketlere, sürüm notlarına ve sağlama toplamlarına ulaşın.",
+  ),
+  t(
+    "Technical certificates from BTK Akademi and Cisco held by Emre Can.",
+    "Emre Can’ın BTK Akademi ve Cisco’dan aldığı teknik sertifikalar.",
+  ),
+  t(
+    "Contact Emre Can, a Java and full-stack developer in İstanbul, via LinkedIn or GitHub.",
+    "İstanbul’da Java ve full-stack geliştirme üzerine çalışan Emre Can’a LinkedIn veya GitHub üzerinden ulaşın.",
+  ),
+];
+const title = home
+  ? "Emre Can — " + role[i]
+  : (p ? p.name + " – " + p.title[i] : nav[pages.indexOf(slug)]) + " | Emre Can · " + role[i];
+const description = p?.summary[i] ?? summaries[pages.indexOf(slug)];
+const share = absolute("/share-" + (p?.images.length || p?.slug === "nodeglide" ? p.slug : "emre") + ".jpg");
 const person = {
   "@type": "Person",
   name: "Emre Can",
+  jobTitle: role[i],
   url: absolute(url("about")),
-  sameAs: [github],
-  knowsAbout: ["Java", "Spring Boot", "SQL", "REST"],
+  sameAs: [github, linkedin],
+  knowsAbout: ["Java", "Spring Boot", "SQL", "REST", "TypeScript"],
 };
 const schema = {
   "@context": "https://schema.org",
@@ -84,10 +91,17 @@ const schema = {
           image: share,
           description,
           author: person,
-          applicationCategory: ["EntertainmentApplication", "UtilitiesApplication", "EducationalApplication"][
-            p.category
-          ],
-          operatingSystem: p.category === 1 ? "Windows 10, Windows 11" : undefined,
+          applicationCategory:
+            p.slug === "moviva"
+              ? "EntertainmentApplication"
+              : p.category === 0
+                ? "DeveloperApplication"
+                : p.category === 2
+                  ? "BusinessApplication"
+                  : "UtilitiesApplication",
+          operatingSystem: p.system?.split(" · ")[0].startsWith("Windows")
+            ? p.system.split(" · ")[0]
+            : undefined,
           softwareVersion: release?.version,
           downloadUrl: release?.setup,
           license: p.license ? "https://opensource.org/license/mit" : undefined,
@@ -95,15 +109,16 @@ const schema = {
       ]
     : [person, { "@type": "WebSite", name: "Emre Can", url: absolute("/"), inLanguage: ["en", "tr"] }],
 };
-const tech = [
-  [Server, "Java & Spring Boot", t("REST APIs · Software architecture", "REST API’leri · Yazılım mimarisi")],
-  [Database, t("Data storage", "Veri depolama"), "SQL · PostgreSQL · Redis"],
-  [Monitor, t("Windows development", "Windows geliştirme"), "C# · .NET · WPF"],
-] as const;
+const heading = nav[pages.indexOf(slug)];
+const active = p ? "projects" : slug;
+const available = await Promise.all(
+  (slug === "software" ? software : []).map(async (item) => ({ item, r: await latest(item) })),
+);
+available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.setup || !!a.r.portable));
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -125,30 +140,22 @@ const tech = [
     <script is:inline>
       document.documentElement.classList.add("js");
       try {
-        document.documentElement.classList.toggle(
-          "dark",
-          (localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) ===
-            "dark",
-        );
+        document.documentElement.classList.toggle("dark", localStorage.theme !== "light");
       } catch {}
     </script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">
       {t("Skip to content", "İçeriğe geç")}
     </a>
     <header>
       <div class="wrap bar">
-        <a href={url("")} class="brand">
-          <img src="/favicon.svg" width="34" height="34" alt="" />
-          Emre Can
+        <a href={url("")} class="brand" aria-label="EC. Emre Can">
+          EC<span>.</span>
         </a>
         <nav id="nav">
           {nav.map((n, j) => (
-            <a
-              href={url(routes[j])}
-              aria-current={(p ? "projects" : slug) === routes[j] ? "page" : undefined}
-            >
+            <a href={url(pages[j])} aria-current={active === pages[j] ? "page" : undefined}>
               {n}
             </a>
           ))}
@@ -159,8 +166,8 @@ const tech = [
             {t("TR", "EN")}
           </a>
           <button id="theme" aria-label={t("Dark mode", "Koyu tema")}>
-            <Moon size={20} />
-            <Sun size={20} />
+            <Moon size={19} />
+            <Sun size={19} />
           </button>
           <button id="menu" aria-label={t("Menu", "Menü")} aria-controls="nav" aria-expanded="false">
             <Menu />
@@ -172,72 +179,31 @@ const tech = [
       {home && (
         <div class="hero">
           <div>
-            <div class="eyebrow">
-              {t("Computer Engineering Student", "Bilgisayar Mühendisliği Öğrencisi")}
+            <div class="location">
+              <MapPin size={16} />
+              İstanbul, Türkiye
             </div>
             <h1>
-              {t("Hi, I’m ", "Merhaba, ben ")}
-              <span>Emre Can.</span>
+              Emre Can<span>.</span>
             </h1>
-            <p class="intro">
-              {t(
-                "I build Java backends with Spring Boot and create open-source desktop apps for Windows.",
-                "Spring Boot ile Java backend sistemleri ve Windows için açık kaynaklı masaüstü uygulamaları geliştiriyorum.",
-              )}
-            </p>
-            <div class="actions">
-              <a class="btn primary" href={url("projects")}>
-                {t("View projects", "Projeleri gör")}
-                <ArrowRight size={18} />
-              </a>
-              <a class="btn" href={github}>
-                <GitHub />
-                GitHub
-                <ArrowUpRight size={16} />
-              </a>
-            </div>
+            <div class="role">{role[i]}</div>
+            <p>{intro[i]}</p>
+            <Social />
           </div>
-          <img class="stack" fetchpriority="high" src="/stack.svg" alt="" width="560" height="400" />
+          <img
+            class="city"
+            src="/istanbul.webp"
+            srcset="/istanbul-small.webp 720w, /istanbul.webp 1260w"
+            sizes="(max-width: 700px) min(89vw, 400px), min(46vw, 604px)"
+            width="1260"
+            height="840"
+            fetchpriority="high"
+            alt=""
+          />
         </div>
       )}
-      {about && (
-        <div class="hero about">
-          <div>
-            <h1>{nav[2]}</h1>
-            <p class="intro">
-              {t(
-                "I’m Emre Can, a Computer Engineering student focused on Java backend development.",
-                "Ben Emre Can, Java backend geliştirmeye odaklanan bir bilgisayar mühendisliği öğrencisiyim.",
-              )}
-            </p>
-            <p class="mt-5">
-              {t(
-                "I’m interested in how API design, database models and software architecture fit together. In Moviva, I use Spring Boot to connect movie recommendations, votes and personal lists to a Next.js interface.",
-                "API tasarımı, veritabanı modelleri ve yazılım mimarisinin birbirini nasıl etkilediğiyle ilgileniyorum. Moviva’da film önerilerini, oyları ve kişisel listeleri Spring Boot ile Next.js arayüzüne bağlıyorum.",
-              )}
-            </p>
-            <p class="mt-4">
-              {t(
-                "I also build Windows tools for everyday tasks like marking up a slide or dimming a second screen.",
-                "Sunum üzerine çizim yapmak veya ikinci ekranı karartmak gibi günlük işler için Windows araçları da geliştiriyorum.",
-              )}
-            </p>
-            <div class="actions">
-              <a class="btn primary" href={url("projects")}>
-                {nav[1]}
-                <ArrowRight size={18} />
-              </a>
-              <a href={github} class="btn">
-                <GitHub />
-                GitHub
-              </a>
-            </div>
-          </div>
-          <img class="stack" fetchpriority="high" src="/stack.svg" width="560" height="400" alt="" />
-        </div>
-      )}
-      {(home || gallery) && (
-        <section class:list={{ gallery }}>
+      {(gallery || home) && (
+        <section class:list={["work", gallery && "first"]}>
           {home ? (
             <div class="row">
               <h2>{t("Featured projects", "Öne çıkan projeler")}</h2>
@@ -248,7 +214,7 @@ const tech = [
             </div>
           ) : (
             <>
-              <h1>{nav[1]}</h1>
+              <h1>{heading}</h1>
               <div class="filters">
                 {[t("All", "Tümü"), ...categories.map((c) => c[i])].map((c, k) => (
                   <button data-filter={k - 1} aria-pressed={k === 0}>
@@ -258,87 +224,192 @@ const tech = [
               </div>
             </>
           )}
-          <div class="cards">
-            {(home ? projects.slice(0, 3) : projects).map((item) => (
-              <Card p={item} tr={tr} />
-            ))}
-          </div>
-        </section>
-      )}
-      {(home || about) && (
-        <section>
-          <h2>{t("Core technologies", "Temel teknolojiler")}</h2>
-          <div class="cards">
-            {tech.map(([Icon, name, list]) => (
-              <div class="skill">
-                <Icon />
-                <h3>{name}</h3>
-                <p>{list}</p>
-              </div>
+          <div class="projects">
+            {projects.slice(0, home ? 2 : undefined).map((item, j) => (
+              <Card p={item} tr={tr} compact={j > 1} />
             ))}
           </div>
         </section>
       )}
       {home && (
-        <section>
-          <h2>{t("Open-source software", "Açık kaynaklı yazılımlar")}</h2>
-          {await Promise.all(
-            projects
-              .filter((x) => x.category === 1)
-              .map(async (item) => {
-                const r = await latest(item);
-                const Icon = item.slug === "penflow" ? PenLine : Sun;
-                return (
-                  <div class="software">
-                    <Icon />
-                    <a href={url(item.slug)}>{item.name}</a>
-                    <span>{r.version || t("Source code", "Kaynak kodu")}</span>
-                    <a class="link" href={r.setup || url(item.slug)}>
-                      {r.setup ? t("Download for Windows", "Windows için indir") : t("View app", "İncele")}
-                      <ArrowRight size={16} />
-                    </a>
-                  </div>
-                );
-              }),
-          )}
-        </section>
+        <>
+          <section>
+            <div class="row">
+              <h2>{t("Desktop software", "Masaüstü yazılımları")}</h2>
+              <a class="link" href={url("software")}>
+                {t("All software", "Yazılımlar")}
+                <ArrowRight size={17} />
+              </a>
+            </div>
+            {software.map((item) => (
+              <a class="appRow" href={url(item.slug)} data-reveal>
+                <img src={"/" + item.slug + ".webp"} width="54" height="54" alt="" loading="lazy" />
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.summary[i]}</p>
+                </div>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </section>
+          <section>
+            <h2>{t("Selected technologies", "Kullandığım teknolojiler")}</h2>
+            <Skills tr={tr} short />
+          </section>
+        </>
       )}
-      {p && <Product p={p} tr={tr} release={release} />}
+      {slug === "about" && <About tr={tr} />}
+      {slug === "software" && (
+        <div class="first">
+          <h1>{heading}</h1>
+          {available.map(({ item, r }) => (
+            <section class="software split">
+              <div>
+                <div class="meta">
+                  {r.setup || r.portable
+                    ? t("Download for Windows", "Windows için indir")
+                    : r.status === "missing"
+                      ? t("Source available", "Kaynak kodu açık")
+                      : t("Windows software", "Windows yazılımı")}
+                </div>
+                <h2>
+                  <a href={url(item.slug)}>
+                    <img src={"/" + item.slug + ".webp"} width="44" height="44" alt="" />
+                    {item.name}
+                    <ArrowUpRight size={20} />
+                  </a>
+                </h2>
+                <p>{item.summary[i]}</p>
+                <Download p={item} tr={tr} />
+              </div>
+              <a href={url(item.slug) + "#screens"} class:list={["cover", item.slug]}>
+                <img src={"/" + item.images[0][0] + ".webp"} alt={item.images[0][i + 1]} />
+              </a>
+            </section>
+          ))}
+          <section>
+            <h2>{t("Other desktop projects", "Diğer masaüstü projeleri")}</h2>
+            {projects
+              .filter((item) => item.category === 1 && !item.repo)
+              .map((item) => (
+                <a href={url(item.slug)} class="row other">
+                  {item.name}
+                  <span>
+                    {item.status?.[i] ?? t("No public download", "İndirmeye açık değil")}{" "}
+                    <ArrowUpRight size={17} />
+                  </span>
+                </a>
+              ))}
+          </section>
+        </div>
+      )}
+      {slug === "certificates" && (
+        <div class="first">
+          <h1>{heading}</h1>
+          {!certificates.length ? (
+            <p class="lead">
+              {t(
+                "I hold certificates from BTK Akademi and Cisco. You can contact me on LinkedIn for details.",
+                "BTK Akademi ve Cisco’dan sertifikalar aldım. Ayrıntılar için LinkedIn üzerinden bana ulaşabilirsiniz.",
+              )}
+            </p>
+          ) : (
+            certificates.map((c) => (
+              <article class="entry">
+                <img src={c.preview} alt={c.title[i]} />
+                <div>
+                  <img src={c.logo} alt={c.issuer} width="60" />
+                  <h2>{c.title[i]}</h2>
+                  <time datetime={c.date}>{c.date}</time>
+                  <p>{c.category[i]}</p>
+                  <a href={c.verification}>{t("Verify credential", "Sertifikayı doğrula")}</a>
+                </div>
+              </article>
+            ))
+          )}
+          <a class="link" href={linkedin}>
+            LinkedIn <ArrowUpRight size={17} />
+          </a>
+        </div>
+      )}
+      {slug === "contact" && (
+        <div class="hero contact">
+          <div>
+            <div class="location">
+              <MapPin size={16} />
+              İstanbul, Türkiye
+            </div>
+            <h1>{heading}</h1>
+            <h2>Emre Can</h2>
+            <strong>{role[i]}</strong>
+            <p>
+              {t(
+                "For work opportunities or questions about my projects, send me a message on LinkedIn. You can also explore my code on GitHub.",
+                "İş fırsatları veya projelerimle ilgili sorularınız için LinkedIn’den yazabilirsiniz. Kodlarımı GitHub’da inceleyebilirsiniz.",
+              )}
+            </p>
+            <Social />
+          </div>
+          <img
+            class="city"
+            src="/istanbul.webp"
+            srcset="/istanbul-small.webp 720w, /istanbul.webp 1260w"
+            sizes="(max-width: 700px) min(89vw, 400px), min(46vw, 604px)"
+            width="1260"
+            height="840"
+            alt=""
+          />
+        </div>
+      )}
+      {p && <Product p={p} tr={tr} />}
     </main>
     <footer>
-      <div class="wrap row">
-        <span>© {new Date().getFullYear()} Emre Can</span>
-        <a href={github} class="inline-flex items-center gap-2">
-          <GitHub />
-          GitHub
-        </a>
+      <div class="wrap">
+        {slug !== "contact" && (
+          <div class="row">
+            <a class="touch" href={url("contact")}>
+              {t("Get in touch", "İletişime geçin")} <ArrowUpRight />
+            </a>
+            <Social />
+          </div>
+        )}
+        <div class="row end">
+          <span>© {new Date().getFullYear()} Emre Can</span>
+          <a href="#top">
+            {t("Back to top", "Başa dön")}
+            <ArrowUp size={15} />
+          </a>
+        </div>
       </div>
     </footer>
     <script>
-      const theme = document.querySelector("#theme")!;
       const root = document.documentElement;
+      const theme = document.querySelector<HTMLButtonElement>("#theme")!;
       function sync() {
         theme.setAttribute("aria-pressed", String(root.classList.contains("dark")));
       }
       sync();
-      theme.addEventListener("click", () => {
+      theme.onclick = () => {
         root.classList.toggle("dark");
         sync();
         try {
           localStorage.theme = root.classList.contains("dark") ? "dark" : "light";
         } catch {}
-      });
-      const menu = document.querySelector("#menu")!;
+      };
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
       function toggle(open: boolean) {
         document.querySelector("nav")!.classList.toggle("open", open);
         menu.setAttribute("aria-expanded", String(open));
       }
-      menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
+      menu.onclick = () => toggle(menu.getAttribute("aria-expanded") !== "true");
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
           toggle(false);
-          (menu as HTMLElement).focus();
+          menu.focus();
         }
+      });
+      document.addEventListener("click", (e) => {
+        if (!(e.target as Element).closest("header")) toggle(false);
       });
       const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
       filters.forEach(
@@ -352,6 +423,19 @@ const tech = [
               );
           }),
       );
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("reveal");
+              observer.unobserve(e.target);
+            }
+          }),
+        );
+        document.querySelectorAll("[data-reveal]").forEach((el) => {
+          if (el.getBoundingClientRect().top > innerHeight) observer.observe(el);
+        });
+      }
     </script>
   </body>
 </html>

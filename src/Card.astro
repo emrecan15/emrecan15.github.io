@@ -1,59 +1,50 @@
 ---
-import { ArrowUpRight, Cpu } from "@lucide/astro";
+import { ArrowUpRight } from "@lucide/astro";
+import Graph from "./Graph.astro";
 import GitHub from "./GitHub.astro";
 import { categories, pathFor, source, type Project } from "./data";
 interface Props {
   p: Project;
   tr: boolean;
+  compact?: boolean;
 }
-const { p, tr } = Astro.props;
+const { p, tr, compact } = Astro.props;
 const i = tr ? 1 : 0;
 ---
 
-<article data-category={p.category} class="card">
-  <div class:list={["art", p.slug]}>
-    {p.slug === "penflow" ? (
-      <>
-        <svg viewBox="0 0 360 200" aria-hidden="true">
-          <path
-            d="M-8 140Q100 0 90 58T55 147Q39 180 108 111T170 92T138 156Q135 170 192 128"
-            fill="none"
-            stroke="#4956f6"
-            stroke-width="7"
-            stroke-linecap="round"
-          />
-        </svg>
-        <img src="/toolbar.webp" alt="" loading="lazy" class="tools" />
-        <img src="/pen.webp" alt={p.images[1][i + 1]} loading="lazy" />
-      </>
-    ) : p.images.length ? (
-      <img
-        src={p.slug === "moviva" ? "/gallery.webp" : "/" + p.images[0][0] + ".webp"}
-        loading="lazy"
-        alt={p.images[0][i + 1]}
-      />
+<article class:list={["project", compact && "compact"]} data-category={p.category} data-reveal>
+  {!compact &&
+    (p.slug === "nodeglide" ? (
+      <Graph />
     ) : (
-      <Cpu size={78} stroke-width={1.3} />
-    )}
-  </div>
-  <div class="copy">
-    <small>{categories[p.category][i]}</small>
+      <div class="cinema">
+        <img src="/gallery.webp" alt={p.images[0][i + 1]} width="660" height="422" loading="lazy" />
+      </div>
+    ))}
+  <div class="projectcopy">
+    <div class="meta">
+      {p.slug === "nodeglide" ? (tr ? "Bitirme projesi" : "Graduation project") : categories[p.category][i]}
+      {p.status && <span>{p.status[i]}</span>}
+    </div>
     <h3>
       <a href={pathFor(p.slug, tr)}>
         {p.name}
-        <ArrowUpRight size={20} />
+        <ArrowUpRight />
       </a>
     </h3>
     <p>{p.summary[i]}</p>
-    <div class="flex items-center justify-between gap-2 mt-auto pt-5">
-      <div class="tags">
-        {p.stack.slice(0, 3).map((t) => (
-          <span>{t}</span>
-        ))}
-      </div>
-      <a class="repo" href={source(p)} aria-label={p.name + " GitHub"}>
-        <GitHub />
-      </a>
+    <div class="techline">
+      {p.stack.slice(0, 4).join("  ·  ")}
+      {p.repo && (
+        <a class="repo" href={source(p)} aria-label={p.name + " GitHub"}>
+          <GitHub />
+        </a>
+      )}
     </div>
   </div>
+  {compact && p.images.length > 0 && (
+    <div class="preview">
+      <img loading="lazy" src={"/" + p.images[0][0] + ".webp"} alt={p.images[0][i + 1]} />
+    </div>
+  )}
 </article>

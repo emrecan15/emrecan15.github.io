@@ -1,0 +1,23 @@
+---
+import GitHub from "./GitHub.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import { github, linkedin } from "./data";
+---
+
+<div class="social">
+  <a href={github}>
+    <GitHub />
+    GitHub
+    <ArrowUpRight size={16} />
+  </a>
+  <a href={linkedin}>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M2 1h20q1 0 1 1v20q0 1-1 1H2q-1 0-1-1V2q0-1 1-1M5 9v11h3V9zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6M10 9v11h3v-6c0-3 4-3 4 0v6h3v-6.7c0-5-5-5.6-7-2.9V9z"
+        fill-rule="evenodd"
+      />
+    </svg>{" "}
+    LinkedIn
+    <ArrowUpRight size={16} />
+  </a>
+</div>

@@ -9,7 +9,8 @@ type Release = {
 };
 const cache = new Map<string, Promise<Release>>();
 export function latest(p: Project) {
-  const repo = p.repo ?? p.slug;
+  if (!p.repo) return Promise.resolve<Release>({ status: "missing" });
+  const repo = p.repo;
   if (!cache.has(repo)) cache.set(repo, lookup(repo));
   return cache.get(repo)!;
 }

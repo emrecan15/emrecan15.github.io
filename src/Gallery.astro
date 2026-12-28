@@ -1,0 +1,75 @@
+---
+import { ArrowLeft, ArrowRight, X, Maximize2 } from "@lucide/astro";
+import type { Project } from "./data";
+interface Props {
+  p: Project;
+  tr: boolean;
+}
+const { p, tr } = Astro.props;
+const title = tr ? "Ekran görüntüleri" : "Screenshots";
+---
+
+<section class="gallery">
+  <h2>{title}</h2>
+  <div class:list={["shots", p.images.length === 2 && "two"]}>
+    {p.images.map(([id, en, tu], idx) => (
+      <a class="shot" href={"/" + id + ".webp"}>
+        <div>
+          <img src={"/" + id + ".webp"} alt={tr ? tu : en} loading={idx === 0 ? "eager" : "lazy"} />
+          <Maximize2 size={17} />
+        </div>
+        <span>{tr ? tu : en}</span>
+      </a>
+    ))}
+  </div>
+  <dialog aria-label={title}>
+    <button data-close aria-label={tr ? "Kapat" : "Close"}>
+      <X />
+    </button>
+    <img alt="" />
+    <div class="caption">
+      <button data-prev aria-label={tr ? "Önceki" : "Previous"}>
+        <ArrowLeft />
+      </button>
+      <p aria-live="polite"></p>
+      <button data-next aria-label={tr ? "Sonraki" : "Next"}>
+        <ArrowRight />
+      </button>
+    </div>
+  </dialog>
+</section>
+<script>
+  const dialog = document.querySelector("dialog")!;
+  const shots = [...document.querySelectorAll<HTMLAnchorElement>(".shot")];
+  const img = dialog.querySelector("img")!;
+  let current = 0,
+    start = 0;
+  function show(index: number) {
+    current = (index + shots.length) % shots.length;
+    const shot = shots[current];
+    img.src = shot.href;
+    img.alt = shot.querySelector("img")!.alt;
+    dialog.querySelector("p")!.textContent = current + 1 + " / " + shots.length + " — " + img.alt;
+  }
+  shots.forEach(
+    (a, index) =>
+      (a.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        show(index);
+        dialog.showModal();
+      }),
+  );
+  dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-prev]")!.addEventListener("click", () => show(current - 1));
+  dialog.querySelector("[data-next]")!.addEventListener("click", () => show(current + 1));
+  dialog.onkeydown = (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  };
+  dialog.ontouchstart = (e) => (start = e.touches[0].clientX);
+  dialog.ontouchend = (e) => {
+    const d = start - e.changedTouches[0].clientX;
+    if (Math.abs(d) > 60) show(current + Math.sign(d));
+  };
+</script>
