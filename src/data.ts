@@ -37,8 +37,8 @@ export const projects: Project[] = [
       "Yapay zekâ ajanlarıyla yazılım projesi planlama",
     ],
     summary: [
-      "My Computer Engineering graduation project explores how to turn software requirements into a dependency-aware plan for AI coding agents.",
-      "Bilgisayar mühendisliği bitirme projemde yazılım gereksinimlerini kodlama ajanları için görev bağımlılıklarını gözeten bir plana dönüştürmeyi araştırıyorum.",
+      "NodeGlide turns a project idea into a visual task graph for AI coding agents. It shows what can start now, what’s blocked and which changes have merged on GitHub.",
+      "NodeGlide, yazılım projelerini yapay zekâ ajanlarının üstlenebileceği görevlere ayırır. Görev grafiğinde hangi işlerin paralel ilerleyebileceğini, GitHub etkinliklerinde ise hangi değişikliklerin birleştirildiğini görebilirsiniz.",
     ],
     stack: [
       "Java",
@@ -56,23 +56,45 @@ export const projects: Project[] = [
     ],
     features: [
       [
-        "Analyze the requirements and outline the architecture before writing individual tasks.",
-        "Tek tek görevleri yazmadan önce gereksinimleri analiz etmek ve mimariyi belirlemek.",
+        "Describe the project, its users and constraints. Review the requirements and the proposed architecture before generating tasks.",
+        "Projeyi, kullanıcıları ve kısıtları tanımlayın. Görevleri oluşturmadan önce gereksinimleri ve mimari önerisini inceleyin.",
       ],
       [
-        "Break the work into tasks and map which ones depend on earlier decisions.",
-        "İşi görevlere ayırmak ve hangi görevlerin önceki kararlara bağlı olduğunu belirlemek.",
+        "Break the design into tasks. Connect each task to its prerequisites so independent branches of work are visible.",
+        "Tasarımı görevlere ayırın. Her görevi ön koşullarına bağlayarak birbirinden bağımsız ilerleyebilecek işleri görün.",
       ],
       [
-        "Generate a focused prompt for each task, including the context it needs.",
-        "Her görevin ihtiyaç duyduğu bağlamı içeren ayrı bir istem hazırlamak.",
+        "Review the prompt for each coding agent alongside its task. Validate the plan before approving work.",
+        "Her görev için hazırlanan istemi ilgili görevle birlikte inceleyin. Çalışmaya onay vermeden önce planı doğrulayın.",
       ],
       [
-        "Validate the plan and review the order of work in a visual dependency graph.",
-        "Planı doğrulamak ve çalışma sırasını görsel bir bağımlılık grafiğinde incelemek.",
+        "Follow execution and review separately. Opening a pull request starts review. A verified merge is a separate event.",
+        "Uygulama ve inceleme aşamalarını ayrı ayrı izleyin. Birleştirme isteği açıldığında inceleme başlar. Değişikliğin hedef dala alındığı ayrıca doğrulanır.",
       ],
     ],
-    images: [],
+    images: [
+      [
+        "nodeglide-1",
+        "Task graph showing prerequisites and blocked work",
+        "Ön koşulları ve bekleyen işleri gösteren görev grafiği",
+      ],
+      [
+        "nodeglide-2",
+        "Planning Studio with the six stages from idea to validation",
+        "Proje fikrinden doğrulamaya altı adımlı planlama ekranı",
+      ],
+      [
+        "nodeglide-3",
+        "GitHub activity with pending reviews and verified merges",
+        "GitHub’da inceleme bekleyen ve birleştirilen değişiklikler",
+      ],
+      ["nodeglide-4", "Project Hub with active and draft projects", "Aktif projeler ve taslaklar"],
+      [
+        "nodeglide-5",
+        "Local runners and their connection status",
+        "Yerel çalıştırıcıların bağlantı durumları",
+      ],
+    ],
     setup: [],
   },
   {
@@ -218,7 +240,21 @@ export const projects: Project[] = [
         "WPF arayüzü, PDF işleme ve belge yönetimini yerel SQLite depolamasıyla bir araya getirir.",
       ],
     ],
-    images: [],
+    images: [
+      [
+        "notestudio-1",
+        "Pen annotation on a Spring Boot lecture note",
+        "Spring Boot ders notunda kalemle işaretleme",
+      ],
+      ["notestudio-2", "PDF reader with page thumbnails", "Sayfa küçük resimleriyle PDF okuma görünümü"],
+      ["notestudio-3", "Highlighting text on the second page", "İkinci sayfada metin vurgulama"],
+      ["notestudio-4", "Dark theme with the sidebar hidden", "Kenar çubuğu kapalıyken koyu tema"],
+      [
+        "notestudio-5",
+        "Fit to width with the lasso tool selected",
+        "Kement aracı seçiliyken genişliğe sığdırılan belge",
+      ],
+    ],
     setup: [],
   },
   {
@@ -240,8 +276,8 @@ export const projects: Project[] = [
         "Personel uygun araçları görüntüleyebilir, kiralama kaydı açabilir ve ayrı bir ekrandan teslim alabilir.",
       ],
       [
-        "Vehicle and customer forms manage the records stored in SQL Server. A separate administration screen handles user accounts.",
-        "Araç ve müşteri formları SQL Server’daki kayıtları yönetir. Kullanıcı hesapları için ayrı bir yönetim ekranı bulunur.",
+        "I used SQL Server stored procedures to record returns, damage charges and penalties. Separate forms manage vehicles and customer records.",
+        "Araç teslimlerini, hasar bedellerini ve cezaları kaydetmek için SQL Server saklı yordamlarını kullandım. Araç ve müşteri kayıtları ayrı formlardan yönetiliyor.",
       ],
       [
         "This was my introduction to connecting a desktop interface to a relational database and organizing forms around a business process.",
@@ -330,7 +366,21 @@ export const projects: Project[] = [
       ],
     ],
     setup: [],
-    images: [],
+    images: [
+      [
+        "studyflow-1",
+        "Today’s plan with study time and remaining activities",
+        "Günün çalışma süresi ve kalan etkinlikler",
+      ],
+      ["studyflow-2", "Monthly calendar and the selected day’s plan", "Aylık takvim ve seçilen günün planı"],
+      ["studyflow-3", "Subject list and activity durations", "Dersler ve etkinlik süreleri"],
+      [
+        "studyflow-4",
+        "Weekly study routine and daily time allocation",
+        "Haftalık çalışma rutini ve günlük süreler",
+      ],
+      ["studyflow-5", "Language, appearance and calendar preferences", "Dil, görünüm ve takvim tercihleri"],
+    ],
   },
 ];
 export const pages = ["", "about", "projects", "software", "certificates", "contact"];
@@ -341,10 +391,51 @@ export const software = projects.filter((p) => p.category === 1 && p.repo);
 export interface Certificate {
   title: Pair;
   issuer: string;
-  logo: string;
+  logo?: string;
   date: string;
   preview: string;
   verification: string;
   category: Pair;
 }
-export const certificates: Certificate[] = [];
+export const certificates: Certificate[] = [
+  {
+    title: ["Introduction to Cybersecurity", "Siber Güvenliğe Giriş"],
+    issuer: "Cisco Networking Academy",
+    date: "2026-12-04",
+    category: ["Cybersecurity", "Siber güvenlik"],
+    verification: "https://www.netacad.com/recognitions/verify/57d02ca9-43fd-4576-b4e3-2cca5e0b86e6",
+    preview: "/certificate-cybersecurity.webp",
+  },
+  {
+    title: ["Getting Started with Cisco Packet Tracer", "Cisco Packet Tracer’a Başlangıç"],
+    issuer: "Cisco Networking Academy",
+    date: "2026-11-22",
+    category: ["Networking", "Ağ teknolojileri"],
+    verification: "https://www.netacad.com/recognitions/verify/7f2e76b8-f77e-42f6-ad32-f8ed749121a7",
+    preview: "/certificate-packet-tracer.webp",
+  },
+  {
+    title: ["JavaScript Fundamentals", "JavaScript Temelleri"],
+    issuer: "BTK Akademi",
+    date: "2025-11-19",
+    category: ["Web development", "Web geliştirme"],
+    verification: "https://www.btkakademi.gov.tr/portal/c/XV1hWZx8zP",
+    preview: "/certificate-javascript.webp",
+  },
+  {
+    title: ["Advanced Java", "İleri Seviye Java"],
+    issuer: "BTK Akademi",
+    date: "2025-10-04",
+    category: ["Java", "Java"],
+    verification: "https://www.btkakademi.gov.tr/portal/c/7rptZm1mvJ",
+    preview: "/certificate-advanced-java.webp",
+  },
+  {
+    title: ["Introduction to Java Programming", "JAVA ile Programlamaya Giriş"],
+    issuer: "BTK Akademi",
+    date: "2022-07-26",
+    category: ["Java", "Java"],
+    verification: "https://www.btkakademi.gov.tr/portal/c/wmlFJyrJVv",
+    preview: "/certificate-intro-java.webp",
+  },
+];

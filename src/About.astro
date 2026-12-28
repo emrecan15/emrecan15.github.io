@@ -38,14 +38,17 @@ const t = (a: string, b: string) => (tr ? b : a);
       <h3>{t("Beykoz University", "Beykoz Üniversitesi")}</h3>
       <p>
         {t(
-          "Computer Engineering (English) · In progress",
-          "Bilgisayar Mühendisliği (İngilizce) · Devam ediyor",
+          "B.Sc. in Computer Engineering (English) · October 2024 – present · Expected graduation in 2027",
+          "Bilgisayar Mühendisliği (İngilizce), Lisans · Ekim 2024 – devam ediyor · Beklenen mezuniyet 2027",
         )}
       </p>
       <a href={pathFor("nodeglide", tr)}>{t("Graduation project", "Bitirme projesi")} · NodeGlide</a>
     </article>
     <article>
-      <h3>{t("Associate degree", "Ön lisans")}</h3>
+      <h3>{t("Istanbul Medipol University", "İstanbul Medipol Üniversitesi")}</h3>
+      <p>
+        {t("Associate degree in Computer Programming", "Bilgisayar Programcılığı, Ön Lisans")} · 2021 – 2023
+      </p>
       <a href={pathFor("car-rental", tr)}>
         {t("Graduation project · Car Rental Automation", "Bitirme projesi · Araç Kiralama Otomasyonu")}
       </a>
@@ -56,16 +59,24 @@ const t = (a: string, b: string) => (tr ? b : a);
   <h2>{t("Experience", "Deneyim")}</h2>
   <div class="timeline">
     <article>
-      <h3>Coiltech Machine</h3>
-      <p>{t("Software Department Intern · 1.5 months", "Yazılım Departmanı Stajyeri · 1,5 ay")}</p>
+      <h3>Coiltech Makina San. Tic. A.Ş.</h3>
+      <strong>{t("Software Engineering Intern · Remote", "Yazılım Mühendisliği Stajyeri · Uzaktan")}</strong>
+      <p>{t("July – August 2022 · 1.5 months", "Temmuz – Ağustos 2022 · 1,5 ay")}</p>
+      <p>
+        {t(
+          "I built a C# Windows Forms application from an interface mockup to digitize order entry. I connected it to Microsoft SQL Server so staff could enter and track orders in one place.",
+          "Sipariş girişini dijitalleştirmek için bir arayüz taslağından yola çıkarak C# ve Windows Forms ile masaüstü uygulaması geliştirdim. Uygulamayı Microsoft SQL Server’a bağlayarak çalışanların siparişleri tek bir uygulamadan kaydetmesini ve takip etmesini sağladım.",
+        )}
+      </p>
     </article>
     <article>
       <h3>{t("Maltepe Municipality", "Maltepe Belediyesi")}</h3>
-      <p>{t("IT Department Intern · 9 months", "Bilgi İşlem Stajyeri · 9 ay")}</p>
+      <strong>{t("IT Intern", "Bilgi İşlem Stajyeri")} · İstanbul</strong>
+      <p>{t("September 2018 – June 2019 · 9 months", "Eylül 2018 – Haziran 2019 · 9 ay")}</p>
       <p>
         {t(
-          "I helped users troubleshoot hardware, software and network problems. I also supported spare parts inventory and procurement.",
-          "Kullanıcılara donanım, yazılım ve ağ sorunlarının çözümünde destek verdim. Yedek parça takibi ve satın alma süreçlerine yardımcı oldum.",
+          "I provided direct support to municipal staff, resolving hardware, software and network connectivity issues. I also helped track spare parts and supported procurement.",
+          "Belediye çalışanlarına doğrudan teknik destek vererek donanım, yazılım ve ağ bağlantısı sorunlarını çözdüm. Yedek parça takibi ve satın alma süreçlerine de destek oldum.",
         )}
       </p>
     </article>

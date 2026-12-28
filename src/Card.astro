@@ -1,6 +1,6 @@
 ---
 import { ArrowUpRight } from "@lucide/astro";
-import Graph from "./Graph.astro";
+
 import GitHub from "./GitHub.astro";
 import { categories, pathFor, source, type Project } from "./data";
 interface Props {
@@ -15,7 +15,9 @@ const i = tr ? 1 : 0;
 <article class:list={["project", compact && "compact"]} data-category={p.category} data-reveal>
   {!compact &&
     (p.slug === "nodeglide" ? (
-      <Graph />
+      <div class="cinema node-cover">
+        <img src="/nodeglide-card.webp" alt={p.images[0][i + 1]} width="980" height="613" loading="lazy" />
+      </div>
     ) : (
       <div class="cinema">
         <img src="/gallery.webp" alt={p.images[0][i + 1]} width="660" height="422" loading="lazy" />

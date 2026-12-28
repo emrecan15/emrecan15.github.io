@@ -59,8 +59,8 @@ const summaries = [
     "Emre Can’ın Windows uygulamaları için yükleyicilere, taşınabilir paketlere, sürüm notlarına ve sağlama toplamlarına ulaşın.",
   ),
   t(
-    "Technical certificates from BTK Akademi and Cisco held by Emre Can.",
-    "Emre Can’ın BTK Akademi ve Cisco’dan aldığı teknik sertifikalar.",
+    "Verify Emre Can’s Java, JavaScript, cybersecurity and networking certificates from BTK Akademi and Cisco Networking Academy.",
+    "Emre Can’ın BTK Akademi ve Cisco Networking Academy’den aldığı Java, JavaScript, siber güvenlik ve ağ sertifikalarını doğrulayın.",
   ),
   t(
     "Contact Emre Can, a Java and full-stack developer in İstanbul, via LinkedIn or GitHub.",
@@ -306,30 +306,37 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
       {slug === "certificates" && (
         <div class="first">
           <h1>{heading}</h1>
-          {!certificates.length ? (
-            <p class="lead">
-              {t(
-                "I hold certificates from BTK Akademi and Cisco. You can contact me on LinkedIn for details.",
-                "BTK Akademi ve Cisco’dan sertifikalar aldım. Ayrıntılar için LinkedIn üzerinden bana ulaşabilirsiniz.",
-              )}
-            </p>
-          ) : (
-            certificates.map((c) => (
-              <article class="entry">
-                <img src={c.preview} alt={c.title[i]} />
-                <div>
-                  <img src={c.logo} alt={c.issuer} width="60" />
-                  <h2>{c.title[i]}</h2>
-                  <time datetime={c.date}>{c.date}</time>
-                  <p>{c.category[i]}</p>
-                  <a href={c.verification}>{t("Verify credential", "Sertifikayı doğrula")}</a>
+          <div class="credentials">
+            {certificates.map((c, j) => (
+              <article>
+                <a
+                  class="paper"
+                  href={c.preview}
+                  aria-label={t("View certificate", "Sertifikayı görüntüle") + " · " + c.title[i]}
+                >
+                  <img src={c.preview} alt={c.title[i]} loading={j < 2 ? "eager" : "lazy"} />
+                </a>
+                <div class="meta">
+                  {c.logo && <img src={c.logo} alt="" width="32" height="32" />}
+                  {c.issuer}
+                  <time datetime={c.date}>
+                    {new Intl.DateTimeFormat(tr ? "tr-TR" : "en-GB", {
+                      dateStyle: "long",
+                      timeZone: "UTC",
+                    }).format(new Date(c.date))}
+                  </time>
+                </div>
+                <h2>{c.title[i]}</h2>
+                <div class="row">
+                  <span>{c.category[i]}</span>
+                  <a class="link" href={c.verification}>
+                    {t("Verify credential", "Sertifikayı doğrula")}
+                    <ArrowUpRight size={16} />
+                  </a>
                 </div>
               </article>
-            ))
-          )}
-          <a class="link" href={linkedin}>
-            LinkedIn <ArrowUpRight size={17} />
-          </a>
+            ))}
+          </div>
         </div>
       )}
       {slug === "contact" && (

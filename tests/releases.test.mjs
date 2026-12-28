@@ -54,3 +54,18 @@ test("public routes have bilingual pairs and download sources are explicit", asy
       assert((await import("node:fs")).existsSync("public/" + name + ".webp"));
     }
 });
+test("certificate previews and issuer verification links are paired", async () => {
+  const { certificates } = await import("../src/data.ts");
+  const { existsSync } = await import("node:fs");
+  assert.equal(new Set(certificates.map((c) => c.verification)).size, certificates.length);
+  for (const c of certificates) {
+    assert(c.title.every(Boolean));
+    assert(existsSync("public" + c.preview));
+    const origin =
+      c.issuer === "BTK Akademi"
+        ? "https://www.btkakademi.gov.tr/portal/c/"
+        : "https://www.netacad.com/recognitions/verify/";
+    assert(c.verification.startsWith(origin));
+    assert.equal(new Date(c.date).toISOString().slice(0, 10), c.date);
+  }
+});

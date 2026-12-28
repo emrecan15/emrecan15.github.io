@@ -21,22 +21,22 @@ const technical = node
       [
         "Java & Spring Boot",
         t(
-          "The planned backend organizes requirements, tasks and dependencies. Spring Data JPA maps the records to PostgreSQL, with Flyway for schema changes.",
-          "Planlanan backend gereksinimleri, görevleri ve bağımlılıkları düzenler. Kayıtlar Spring Data JPA üzerinden PostgreSQL’e aktarılır. Şema değişiklikleri için Flyway öngörülüyor.",
+          "I designed the planning workflow and guided coding agents as they built the Spring Boot backend and Next.js dashboard. The backend models projects, tasks and their dependencies. Spring Data JPA connects to PostgreSQL, and Flyway keeps schema changes versioned.",
+          "Planlama akışını tasarladım ve kodlama ajanlarını yönlendirerek Spring Boot tabanlı servisleri ve Next.js panelini geliştirdim. Projeler, görevler ve bağımlılıklar Spring Data JPA aracılığıyla PostgreSQL’de tutuluyor. Veritabanı şemasındaki değişiklikleri Flyway ile yönetiyorum.",
         ),
       ],
       [
         "Next.js & React Flow",
         t(
-          "The interface design uses React and TypeScript to let developers inspect a task in the context of the whole dependency graph.",
-          "React ve TypeScript ile tasarlanan arayüzde geliştiricilerin bir görevi tüm bağımlılık grafiği içinde inceleyebilmesi hedefleniyor.",
+          "In the TypeScript interface, React Flow draws each task as a node. Follow an incoming edge to see what the task needs, or an outgoing edge to see which other work depends on it.",
+          "TypeScript arayüzünde React Flow her görevi bir düğüm olarak gösterir. Gelen bağlantılar görevin ön koşullarını, giden bağlantılar ise bu görevin tamamlanmasını bekleyen diğer işleri gösterir.",
         ),
       ],
       [
         t("Model and repository integration", "Model ve depo entegrasyonu"),
         t(
-          "The design targets local inference with Ollama and OpenAI-compatible providers. GitHub integration is intended to connect planning with repository work.",
-          "Tasarım, Ollama ile yerel model çalıştırmayı ve OpenAI uyumlu sağlayıcıları desteklemeyi hedefliyor. GitHub entegrasyonuyla planlamanın depodaki çalışmalara bağlanması amaçlanıyor.",
+          "The planning layer is designed for Ollama and OpenAI-compatible providers. The GitHub activity view separates recorded pull requests from verified merges, so submitting code and integrating it are distinct steps.",
+          "Planlama katmanını Ollama ve OpenAI uyumlu sağlayıcılarla çalışacak şekilde tasarladım. GitHub etkinlik ekranı, açılan birleştirme isteklerini doğrulanmış birleştirmelerden ayrı gösterir. Böylece kodun incelemeye gönderildiği ve projeye dahil edildiği aşamalar ayırt edilir.",
         ),
       ],
     ]
@@ -76,7 +76,7 @@ const technical = node
   <ArrowLeft size={17} />
   {t("Projects", "Projeler")}
 </a>
-<div class:list={["productIntro", (node || movie || app) && "split"]}>
+<div class:list={["productIntro", p.images.length > 0 && "split"]}>
   <div>
     <div class="meta">
       {categories[p.category][i]}
@@ -96,23 +96,41 @@ const technical = node
       )
     )}
   </div>
-  {node ? (
-    <Graph />
-  ) : movie || app ? (
+  {p.images.length ? (
     <a href="#screens" class:list={["cover", p.slug]}>
       <img src={"/" + p.images[0][0] + ".webp"} alt={p.images[0][i + 1]} />
     </a>
   ) : null}
 </div>
 {node && (
-  <section class="split">
-    <h2>{t("Why NodeGlide?", "Neden NodeGlide?")}</h2>
-    <p>
-      {t(
-        "A coding agent can start a task before its prerequisites exist. If a screen depends on an API contract, for example, the contract needs a place in the plan. I’m exploring how to make these decisions visible before execution.",
-        "Bir kodlama ajanı, ön koşullar hazır olmadan göreve başlayabilir. Örneğin bir ekran belirli bir API sözleşmesine bağlıysa önce bu sözleşmeyi plana eklemek gerekir. Bu kararları uygulama öncesinde görünür kılmanın yollarını araştırıyorum.",
-      )}
-    </p>
+  <section class="caseStudy split">
+    <div>
+      <div class="meta">
+        {t("Computer Engineering · Graduation project", "Bilgisayar Mühendisliği · Bitirme projesi")}
+      </div>
+      <h2>{t("Which tasks can run in parallel?", "Hangi görevler paralel ilerleyebilir?")}</h2>
+      <Graph />
+    </div>
+    <div>
+      <p>
+        {t(
+          "I built NodeGlide around a problem I ran into while working with coding agents. A task can look ready in a list even when a decision it depends on hasn’t been made.",
+          "NodeGlide’ın çıkış noktası, kodlama ajanlarıyla çalışırken karşılaştığım bir sorundu. Bir görev listede başlamaya hazır görünebiliyor ama o görev için gereken bir karar henüz alınmamış olabiliyor.",
+        )}
+      </p>
+      <p>
+        {t(
+          "Take a movie search feature. The API and the search screen need to agree on the response format. Once that contract is clear, one agent can build the endpoint while another develops the interface against sample data. Integration testing needs both pieces.",
+          "Örneğin bir film arama özelliğinde API’nin döndüreceği verinin biçimi önce netleşmeli. Ardından bir ajan arama servisini geliştirirken diğeri örnek verilerle arayüzü hazırlayabilir. Entegrasyon testine geçmek içinse ikisinin de tamamlanması gerekir.",
+        )}
+      </p>
+      <p>
+        {t(
+          "I designed the graph to make those handoffs visible. Each task carries its own instructions, and the links explain why it can start or what is holding it up.",
+          "Bu geçişleri görünür kılmak için görev grafiğini tasarladım. Her görevin kendi talimatları var. Bağlantılar da hangi işe hemen başlanabileceğini ve bekleyen bir işin önünü neyin açacağını gösteriyor.",
+        )}
+      </p>
+    </div>
   </section>
 )}
 {movie && (
@@ -131,9 +149,7 @@ const technical = node
 )}
 <section class="split details">
   <div>
-    <h2>
-      {node ? t("Proposed planning pipeline", "Planlanan iş akışı") : t("How it works", "Nasıl çalışır?")}
-    </h2>
+    <h2>{node ? t("From idea to merge", "Fikirden GitHub’a") : t("How it works", "Nasıl çalışır?")}</h2>
     <ol>
       {p.features.map((f) => (
         <li>{f[i]}</li>

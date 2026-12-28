@@ -11,6 +11,13 @@ const title = tr ? "Ekran görüntüleri" : "Screenshots";
 
 <section class="gallery">
   <h2>{title}</h2>
+  {p.slug === "nodeglide" && (
+    <p class="galleryNote">
+      {tr
+        ? "Geliştirme sürümünden, örnek proje verileriyle alınmış görüntüler."
+        : "Development build shown with sample project data."}
+    </p>
+  )}
   <div class:list={["shots", p.images.length === 2 && "two"]}>
     {p.images.map(([id, en, tu], idx) => (
       <a class="shot" href={"/" + id + ".webp"}>

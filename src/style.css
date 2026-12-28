@@ -1127,3 +1127,98 @@ dialog button:hover {
     animation: none !important;
   }
 }
+.node-cover,
+.cover.nodeglide {
+  background: #64503e;
+}
+.node-cover img {
+  top: 6%;
+  width: 91%;
+  box-shadow: 0 8px 25px #16100f44;
+}
+.cover.notestudio {
+  background: #456388;
+}
+.cover.studyflow {
+  background: #57786e;
+}
+.cover.car-rental {
+  background: #784747;
+}
+.caseStudy h2 {
+  margin: 16px 0 27px;
+}
+.caseStudy .graph {
+  border-radius: 13px;
+}
+.galleryNote {
+  margin-top: 15px;
+  color: var(--soft);
+}
+.timeline strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+}
+.credentials article {
+  display: flex;
+  flex-direction: column;
+}
+.credentials .meta {
+  justify-content: space-between;
+  margin: 20px 0 11px;
+  gap: 5px;
+}
+.credentials h2 {
+  font-size: clamp(22px, 2.1vw, 29px);
+  line-height: 1.25;
+  margin-bottom: 14px;
+  letter-spacing: -0.035em;
+}
+.credentials .row {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.credentials .link {
+  color: var(--accent);
+}
+.paper {
+  background: var(--hover);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+}
+.paper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  max-height: 100%;
+  padding: 5%;
+  transition: transform 0.25s;
+}
+.paper:hover img {
+  transform: scale(1.04);
+}
+@media (max-width: 720px) {
+  .credentials {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .credentials .meta {
+    margin-top: 14px;
+  }
+  .credentials h2 {
+    margin-bottom: 10px;
+  }
+}
