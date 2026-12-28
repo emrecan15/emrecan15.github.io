@@ -1,0 +1,151 @@
+---
+import { Download, ArrowLeft, Check, ArrowUpRight } from "@lucide/astro";
+import GitHub from "./GitHub.astro";
+import { categories, pathFor, source, type Project } from "./data";
+import type { latest } from "./releases";
+interface Props {
+  p: Project;
+  tr: boolean;
+  release?: Awaited<ReturnType<typeof latest>>;
+}
+const { p, tr, release: r } = Astro.props;
+const i = tr ? 1 : 0;
+const t = (en: string, turkish: string) => (tr ? turkish : en);
+---
+
+<a class="link" href={pathFor("projects", tr)}>
+  <ArrowLeft size={17} />
+  {t("Projects", "Projeler")}
+</a>
+<div class="product">
+  <div>
+    <small>
+      {categories[p.category][i]} {r?.version && " · " + r.version}
+    </small>
+    <h1>{p.name}</h1>
+    <p class="intro">{p.summary[i]}</p>
+    {p.slug === "penflow" && (
+      <p class="mt-4">
+        {t(
+          "Looking for an open-source Epic Pen alternative? PenFlow is a free screen drawing tool built with WPF and the Windows pointer APIs.",
+          "Epic Pen’e açık kaynaklı bir alternatif arıyorsanız PenFlow, WPF ve Windows işaretçi API’leri ile geliştirilmiş ücretsiz bir ekran çizim aracıdır.",
+        )}
+      </p>
+    )}
+    <div class="actions">
+      {r?.setup && (
+        <a class="btn primary" href={r.setup}>
+          <Download size={19} />
+          {t("Download for Windows", "Windows için indir")}
+        </a>
+      )}
+      {r?.portable && (
+        <a class="btn" href={r.portable}>
+          {t("Portable ZIP", "Taşınabilir ZIP")}
+        </a>
+      )}
+      <a class:list={["btn", !r?.setup && "primary"]} href={source(p)}>
+        <GitHub />
+        {t("View source", "Kaynak kodu")}
+      </a>
+    </div>
+    {r && (
+      <div class="mt-5 text-sm">
+        {!r.setup && !r.portable && (
+          <p>
+            {r.status === "missing"
+              ? t("No stable release published yet.", "Henüz kararlı sürüm yayımlanmadı.")
+              : t("Check GitHub for current downloads.", "Güncel indirmeler için GitHub’a bakın.")}
+          </p>
+        )}
+        <div class="flex gap-4 flex-wrap mt-2">
+          {r.notes && (
+            <a class="link" href={r.notes}>
+              {t("Release notes", "Sürüm notları")}
+            </a>
+          )}
+          {r.checksum && (
+            <a class="link" href={r.checksum}>
+              SHA-256
+            </a>
+          )}
+          <a href={source(p) + "/releases"} class="link">
+            {t("All releases", "Tüm sürümler")}
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
+  {p.images.length > 0 && (
+    <a class:list={["showcase", p.slug]} href={"/" + p.images[0][0] + ".webp"}>
+      <img src={"/" + p.images[0][0] + ".webp"} alt={p.images[0][i + 1]} />
+    </a>
+  )}
+</div>
+<section class="details">
+  <div>
+    <h2>{t("Key features", "Öne çıkan özellikler")}</h2>
+    <ul>
+      {p.features.map((f) => (
+        <li>
+          <Check size={19} />
+          {f[i]}
+        </li>
+      ))}
+    </ul>
+    <h3>{t("Built with", "Teknolojiler")}</h3>
+    <div class="tags">
+      {p.stack.map((x) => (
+        <span>{x}</span>
+      ))}
+    </div>
+    {p.license && (
+      <p class="mt-5">
+        {t("License", "Lisans")} ·{" "}
+        <a class="link" href={source(p) + "/blob/HEAD/LICENSE"}>
+          {p.license}
+        </a>
+      </p>
+    )}
+  </div>
+  <div>
+    <h2>{t("Getting started", "Başlarken")}</h2>
+    <strong>{p.system}</strong>
+    <ol>
+      {p.slug === "penflow" && r?.setup && (
+        <li>
+          {t(
+            "Run the installer or extract the portable archive and launch penflow.exe.",
+            "Yükleyiciyi çalıştırın veya taşınabilir arşivi çıkarıp penflow.exe dosyasını açın.",
+          )}
+        </li>
+      )}
+      {p.setup.map((s) => (
+        <li>{s[i]}</li>
+      ))}
+    </ol>
+    <a class="link" href={source(p) + "#readme"}>
+      {t("Project guide", "Proje kılavuzu")}
+      <ArrowUpRight size={16} />
+    </a>
+  </div>
+</section>
+{p.images.length > 1 && (
+  <section>
+    <h2>{t("Screenshots", "Ekran görüntüleri")}</h2>
+    <div class="shots">
+      {p.images.slice(1).map(([name, en, tu]) => (
+        <a href={"/" + name + ".webp"}>
+          <img
+            loading="lazy"
+            width={name === "toolbar" ? 53 : name === "pen" ? 280 : name === "home" ? 1897 : 694}
+            height={name === "toolbar" ? 767 : name === "pen" ? 460 : name === "home" ? 909 : 464}
+            src={"/" + name + ".webp"}
+            alt={t(en, tu)}
+          />
+        </a>
+      ))}
+    </div>
+  </section>
+)}

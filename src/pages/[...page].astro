@@ -1,0 +1,357 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Globe,
+  Moon,
+  Sun,
+  Menu,
+  Server,
+  Database,
+  Monitor,
+  PenLine,
+} from "@lucide/astro";
+import GitHub from "../GitHub.astro";
+import Product from "../Product.astro";
+import Card from "../Card.astro";
+import { routes, projects, pathFor, github, categories } from "../data";
+import { latest } from "../releases";
+import "@fontsource-variable/inter";
+import "../style.css";
+export function getStaticPaths() {
+  return routes.flatMap((slug) =>
+    [false, true].map((tr) => ({
+      params: { page: pathFor(slug, tr).slice(1, -1) || undefined },
+      props: { slug, tr },
+    })),
+  );
+}
+const { slug, tr } = Astro.props;
+const t = (en: string, tu: string) => (tr ? tu : en);
+const i = tr ? 1 : 0;
+const lang = t("en", "tr");
+const url = (s: string) => pathFor(s, tr);
+const absolute = (s: string) => new URL(s, Astro.site).href;
+const canonical = absolute(url(slug));
+const p = projects.find((x) => x.slug === slug);
+const release = p?.category === 1 ? await latest(p) : undefined;
+const about = slug === "about",
+  gallery = slug === "projects",
+  home = !slug;
+const nav = [t("Home", "Ana sayfa"), t("Projects", "Projeler"), t("About", "Hakkımda")];
+const title = p
+  ? p.name + " – " + p.title[i] + " | Emre Can"
+  : home
+    ? t(
+        "Emre Can – Java Backend Developer & Computer Engineering Student",
+        "Emre Can – Java Backend Geliştiricisi ve Bilgisayar Mühendisliği Öğrencisi",
+      )
+    : gallery
+      ? t("Software projects", "Yazılım projeleri") + " | Emre Can"
+      : nav[2] + " | Emre Can";
+const description = p
+  ? p.summary[i]
+  : gallery
+    ? t(
+        "Explore Java and Spring Boot projects, Windows downloads and machine learning experiments by Emre Can.",
+        "Emre Can’ın Java ve Spring Boot projelerini, Windows uygulamalarını ve makine öğrenmesi çalışmalarını keşfedin.",
+      )
+    : about
+      ? t(
+          "Get to know Emre Can, a Computer Engineering student focused on Java, software architecture and relational databases.",
+          "Java, yazılım mimarisi ve ilişkisel veritabanları üzerine çalışan bilgisayar mühendisliği öğrencisi Emre Can’ı tanıyın.",
+        )
+      : t(
+          "Emre Can builds Java REST APIs with Spring Boot and open-source Windows apps for screen annotation and brightness control.",
+          "Emre Can, Spring Boot ile Java REST API’leri ve Windows için açık kaynaklı ekran çizim ve parlaklık uygulamaları geliştiriyor.",
+        );
+const share = absolute("/share-" + (p?.images.length ? p.slug : "emre") + ".jpg");
+const person = {
+  "@type": "Person",
+  name: "Emre Can",
+  url: absolute(url("about")),
+  sameAs: [github],
+  knowsAbout: ["Java", "Spring Boot", "SQL", "REST"],
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": p
+    ? [
+        {
+          "@type": "SoftwareApplication",
+          name: p.name,
+          url: canonical,
+          image: share,
+          description,
+          author: person,
+          applicationCategory: ["EntertainmentApplication", "UtilitiesApplication", "EducationalApplication"][
+            p.category
+          ],
+          operatingSystem: p.category === 1 ? "Windows 10, Windows 11" : undefined,
+          softwareVersion: release?.version,
+          downloadUrl: release?.setup,
+          license: p.license ? "https://opensource.org/license/mit" : undefined,
+        },
+      ]
+    : [person, { "@type": "WebSite", name: "Emre Can", url: absolute("/"), inLanguage: ["en", "tr"] }],
+};
+const tech = [
+  [Server, "Java & Spring Boot", t("REST APIs · Software architecture", "REST API’leri · Yazılım mimarisi")],
+  [Database, t("Data storage", "Veri depolama"), "SQL · PostgreSQL · Redis"],
+  [Monitor, t("Windows development", "Windows geliştirme"), "C# · .NET · WPF"],
+] as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {["en", "tr", "x-default"].map((l) => (
+      <link rel="alternate" hreflang={l} href={absolute(pathFor(slug, l === "tr"))} />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={share} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t("en_US", "tr_TR")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      try {
+        document.documentElement.classList.toggle(
+          "dark",
+          (localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) ===
+            "dark",
+        );
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {t("Skip to content", "İçeriğe geç")}
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a href={url("")} class="brand">
+          <img src="/favicon.svg" width="34" height="34" alt="" />
+          Emre Can
+        </a>
+        <nav id="nav">
+          {nav.map((n, j) => (
+            <a
+              href={url(routes[j])}
+              aria-current={(p ? "projects" : slug) === routes[j] ? "page" : undefined}
+            >
+              {n}
+            </a>
+          ))}
+        </nav>
+        <div class="controls">
+          <a class="language" href={pathFor(slug, !tr)} aria-label={t("TR – Türkçe", "EN – English")}>
+            <Globe size={17} />
+            {t("TR", "EN")}
+          </a>
+          <button id="theme" aria-label={t("Dark mode", "Koyu tema")}>
+            <Moon size={20} />
+            <Sun size={20} />
+          </button>
+          <button id="menu" aria-label={t("Menu", "Menü")} aria-controls="nav" aria-expanded="false">
+            <Menu />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      {home && (
+        <div class="hero">
+          <div>
+            <div class="eyebrow">
+              {t("Computer Engineering Student", "Bilgisayar Mühendisliği Öğrencisi")}
+            </div>
+            <h1>
+              {t("Hi, I’m ", "Merhaba, ben ")}
+              <span>Emre Can.</span>
+            </h1>
+            <p class="intro">
+              {t(
+                "I build Java backends with Spring Boot and create open-source desktop apps for Windows.",
+                "Spring Boot ile Java backend sistemleri ve Windows için açık kaynaklı masaüstü uygulamaları geliştiriyorum.",
+              )}
+            </p>
+            <div class="actions">
+              <a class="btn primary" href={url("projects")}>
+                {t("View projects", "Projeleri gör")}
+                <ArrowRight size={18} />
+              </a>
+              <a class="btn" href={github}>
+                <GitHub />
+                GitHub
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </div>
+          <img class="stack" fetchpriority="high" src="/stack.svg" alt="" width="560" height="400" />
+        </div>
+      )}
+      {about && (
+        <div class="hero about">
+          <div>
+            <h1>{nav[2]}</h1>
+            <p class="intro">
+              {t(
+                "I’m Emre Can, a Computer Engineering student focused on Java backend development.",
+                "Ben Emre Can, Java backend geliştirmeye odaklanan bir bilgisayar mühendisliği öğrencisiyim.",
+              )}
+            </p>
+            <p class="mt-5">
+              {t(
+                "I’m interested in how API design, database models and software architecture fit together. In Moviva, I use Spring Boot to connect movie recommendations, votes and personal lists to a Next.js interface.",
+                "API tasarımı, veritabanı modelleri ve yazılım mimarisinin birbirini nasıl etkilediğiyle ilgileniyorum. Moviva’da film önerilerini, oyları ve kişisel listeleri Spring Boot ile Next.js arayüzüne bağlıyorum.",
+              )}
+            </p>
+            <p class="mt-4">
+              {t(
+                "I also build Windows tools for everyday tasks like marking up a slide or dimming a second screen.",
+                "Sunum üzerine çizim yapmak veya ikinci ekranı karartmak gibi günlük işler için Windows araçları da geliştiriyorum.",
+              )}
+            </p>
+            <div class="actions">
+              <a class="btn primary" href={url("projects")}>
+                {nav[1]}
+                <ArrowRight size={18} />
+              </a>
+              <a href={github} class="btn">
+                <GitHub />
+                GitHub
+              </a>
+            </div>
+          </div>
+          <img class="stack" fetchpriority="high" src="/stack.svg" width="560" height="400" alt="" />
+        </div>
+      )}
+      {(home || gallery) && (
+        <section class:list={{ gallery }}>
+          {home ? (
+            <div class="row">
+              <h2>{t("Featured projects", "Öne çıkan projeler")}</h2>
+              <a class="link" href={url("projects")}>
+                {t("All projects", "Tüm projeler")}
+                <ArrowRight size={17} />
+              </a>
+            </div>
+          ) : (
+            <>
+              <h1>{nav[1]}</h1>
+              <div class="filters">
+                {[t("All", "Tümü"), ...categories.map((c) => c[i])].map((c, k) => (
+                  <button data-filter={k - 1} aria-pressed={k === 0}>
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          <div class="cards">
+            {(home ? projects.slice(0, 3) : projects).map((item) => (
+              <Card p={item} tr={tr} />
+            ))}
+          </div>
+        </section>
+      )}
+      {(home || about) && (
+        <section>
+          <h2>{t("Core technologies", "Temel teknolojiler")}</h2>
+          <div class="cards">
+            {tech.map(([Icon, name, list]) => (
+              <div class="skill">
+                <Icon />
+                <h3>{name}</h3>
+                <p>{list}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {home && (
+        <section>
+          <h2>{t("Open-source software", "Açık kaynaklı yazılımlar")}</h2>
+          {await Promise.all(
+            projects
+              .filter((x) => x.category === 1)
+              .map(async (item) => {
+                const r = await latest(item);
+                const Icon = item.slug === "penflow" ? PenLine : Sun;
+                return (
+                  <div class="software">
+                    <Icon />
+                    <a href={url(item.slug)}>{item.name}</a>
+                    <span>{r.version || t("Source code", "Kaynak kodu")}</span>
+                    <a class="link" href={r.setup || url(item.slug)}>
+                      {r.setup ? t("Download for Windows", "Windows için indir") : t("View app", "İncele")}
+                      <ArrowRight size={16} />
+                    </a>
+                  </div>
+                );
+              }),
+          )}
+        </section>
+      )}
+      {p && <Product p={p} tr={tr} release={release} />}
+    </main>
+    <footer>
+      <div class="wrap row">
+        <span>© {new Date().getFullYear()} Emre Can</span>
+        <a href={github} class="inline-flex items-center gap-2">
+          <GitHub />
+          GitHub
+        </a>
+      </div>
+    </footer>
+    <script>
+      const theme = document.querySelector("#theme")!;
+      const root = document.documentElement;
+      function sync() {
+        theme.setAttribute("aria-pressed", String(root.classList.contains("dark")));
+      }
+      sync();
+      theme.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        sync();
+        try {
+          localStorage.theme = root.classList.contains("dark") ? "dark" : "light";
+        } catch {}
+      });
+      const menu = document.querySelector("#menu")!;
+      function toggle(open: boolean) {
+        document.querySelector("nav")!.classList.toggle("open", open);
+        menu.setAttribute("aria-expanded", String(open));
+      }
+      menu.addEventListener("click", () => toggle(menu.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+          toggle(false);
+          (menu as HTMLElement).focus();
+        }
+      });
+      const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+      filters.forEach(
+        (b) =>
+          (b.onclick = () => {
+            filters.forEach((f) => f.setAttribute("aria-pressed", String(b === f)));
+            document
+              .querySelectorAll<HTMLElement>("[data-category]")
+              .forEach(
+                (el) => (el.hidden = b.dataset.filter !== "-1" && el.dataset.category !== b.dataset.filter),
+              );
+          }),
+      );
+    </script>
+  </body>
+</html>
