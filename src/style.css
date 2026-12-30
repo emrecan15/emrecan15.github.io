@@ -1,5 +1,6 @@
 @import "tailwindcss";
 :root {
+  scrollbar-gutter: stable;
   --bg: #f8f8f4;
   --ink: #171918;
   --body: #505450;
@@ -436,6 +437,12 @@ html:not(.dark) #theme svg:last-child,
 .project:hover .cinema img,
 .project:hover .graph > svg {
   transform: scale(1.025);
+}
+.project:not(.compact):first-child:has(+ .project[hidden]) {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
 }
 .project.compact {
   grid-column: 1/-1;
@@ -970,6 +977,9 @@ dialog button:hover {
   }
 }
 @media (max-width: 700px) {
+  .project:not(.compact):first-child:has(+ .project[hidden]) {
+    grid-template-columns: 1fr;
+  }
   .wrap {
     width: 89%;
   }

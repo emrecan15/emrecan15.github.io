@@ -11,6 +11,13 @@ const title = tr ? "Ekran görüntüleri" : "Screenshots";
 
 <section class="gallery">
   <h2>{title}</h2>
+  {p.slug === "moviva" && (
+    <p class="galleryNote">
+      {tr
+        ? "Bu görüntüler, ilk yayın sonrasında Next.js ile yenilediğim arayüze ait."
+        : "These screens show the Next.js interface I built after taking the original version offline."}
+    </p>
+  )}
   {p.slug === "nodeglide" && (
     <p class="galleryNote">
       {tr

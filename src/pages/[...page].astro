@@ -39,7 +39,7 @@ const url = (s: string) => pathFor(s, tr);
 const absolute = (s: string) => new URL(s, Astro.site).href;
 const canonical = absolute(url(slug));
 const p = projects.find((x) => x.slug === slug);
-const release = p?.category === 1 && p.repo ? await latest(p) : undefined;
+const release = p?.categories.includes(1) && p.repo ? await latest(p) : undefined;
 const home = !slug,
   gallery = slug === "projects";
 const nav = tr
@@ -105,9 +105,9 @@ const schema = {
           applicationCategory:
             p.slug === "moviva"
               ? "EntertainmentApplication"
-              : p.category === 0
+              : p.categories.includes(0)
                 ? "DeveloperApplication"
-                : p.category === 2
+                : p.categories.includes(2)
                   ? "BusinessApplication"
                   : "UtilitiesApplication",
           operatingSystem: p.system?.split(" · ")[0].startsWith("Windows")
@@ -254,7 +254,7 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
             </div>
             {software.map((item) => (
               <a class="appRow" href={url(item.slug)} data-reveal>
-                <img src={"/" + item.slug + ".webp"} width="54" height="54" alt="" loading="lazy" />
+                <img src={item.icon} width="54" height="54" alt="" loading="lazy" />
                 <div>
                   <h3>{item.name}</h3>
                   <p>{item.summary[i]}</p>
@@ -285,7 +285,7 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
                 </div>
                 <h2>
                   <a href={url(item.slug)}>
-                    <img src={"/" + item.slug + ".webp"} width="44" height="44" alt="" />
+                    <img src={item.icon} width="44" height="44" alt="" />
                     {item.name}
                     <ArrowUpRight size={20} />
                   </a>
@@ -301,7 +301,7 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
           <section>
             <h2>{t("Other desktop projects", "Diğer masaüstü projeleri")}</h2>
             {projects
-              .filter((item) => item.category === 1 && !item.repo)
+              .filter((item) => item.categories.includes(1) && !item.repo)
               .map((item) => (
                 <a href={url(item.slug)} class="row other">
                   {item.name}
@@ -436,9 +436,12 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
           (b.onclick = () => {
             filters.forEach((f) => f.setAttribute("aria-pressed", String(b === f)));
             document
-              .querySelectorAll<HTMLElement>("[data-category]")
+              .querySelectorAll<HTMLElement>("[data-categories]")
               .forEach(
-                (el) => (el.hidden = b.dataset.filter !== "-1" && el.dataset.category !== b.dataset.filter),
+                (el) =>
+                  (el.hidden =
+                    b.dataset.filter !== "-1" &&
+                    !el.dataset.categories!.split(" ").includes(b.dataset.filter!)),
               );
           }),
       );

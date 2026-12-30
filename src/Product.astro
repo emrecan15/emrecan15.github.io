@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
 import Download from "./Download.astro";
+import Moviva from "./Moviva.astro";
 import Graph from "./Graph.astro";
 import Gallery from "./Gallery.astro";
 import { categories, pathFor, source, type Project } from "./data";
@@ -13,63 +14,32 @@ const { p, tr } = Astro.props;
 const i = tr ? 1 : 0;
 const node = p.slug === "nodeglide",
   movie = p.slug === "moviva";
-const app = p.category === 1 && p.repo;
+const app = p.categories.includes(1) && p.repo;
 const t = (a: string, b: string) => (tr ? b : a);
 const release = app ? await latest(p) : undefined;
-const technical = node
-  ? [
-      [
-        "Java & Spring Boot",
-        t(
-          "I designed the planning workflow and guided coding agents as they built the Spring Boot backend and Next.js dashboard. The backend models projects, tasks and their dependencies. Spring Data JPA connects to PostgreSQL, and Flyway keeps schema changes versioned.",
-          "Planlama akışını tasarladım ve kodlama ajanlarını yönlendirerek Spring Boot tabanlı servisleri ve Next.js panelini geliştirdim. Projeler, görevler ve bağımlılıklar Spring Data JPA aracılığıyla PostgreSQL’de tutuluyor. Veritabanı şemasındaki değişiklikleri Flyway ile yönetiyorum.",
-        ),
-      ],
-      [
-        "Next.js & React Flow",
-        t(
-          "In the TypeScript interface, React Flow draws each task as a node. Follow an incoming edge to see what the task needs, or an outgoing edge to see which other work depends on it.",
-          "TypeScript arayüzünde React Flow her görevi bir düğüm olarak gösterir. Gelen bağlantılar görevin ön koşullarını, giden bağlantılar ise bu görevin tamamlanmasını bekleyen diğer işleri gösterir.",
-        ),
-      ],
-      [
-        t("Model and repository integration", "Model ve depo entegrasyonu"),
-        t(
-          "The planning layer is designed for Ollama and OpenAI-compatible providers. The GitHub activity view separates recorded pull requests from verified merges, so submitting code and integrating it are distinct steps.",
-          "Planlama katmanını Ollama ve OpenAI uyumlu sağlayıcılarla çalışacak şekilde tasarladım. GitHub etkinlik ekranı, açılan birleştirme isteklerini doğrulanmış birleştirmelerden ayrı gösterir. Böylece kodun incelemeye gönderildiği ve projeye dahil edildiği aşamalar ayırt edilir.",
-        ),
-      ],
-    ]
-  : [
-      [
-        "Spring Security & JWT",
-        t(
-          "Spring Security authenticates REST requests with JWTs. Role checks restrict actions, while the service layer checks ownership before a user changes a comment, recommendation or list.",
-          "Spring Security, REST isteklerinde JWT ile kimlik doğrular. Roller işlemleri sınırlar. Servis katmanı yorum, öneri veya liste değişikliğinden önce kaydın kime ait olduğunu denetler.",
-        ),
-      ],
-      [
-        "PostgreSQL & TMDB",
-        t(
-          "When a member recommends a film, the backend fetches its details and credits from TMDB and stores a local copy in PostgreSQL through Spring Data JPA and Hibernate.",
-          "Bir kullanıcı film önerdiğinde backend, TMDB’den film ve ekip bilgilerini alır. Spring Data JPA ve Hibernate ile PostgreSQL’e yerel bir kopya kaydeder.",
-        ),
-      ],
-      [
-        "Redis",
-        t(
-          "The API limits requests both globally and by endpoint. Redis holds the counters so the application can apply separate limits to different operations.",
-          "API, hem genel hem uç nokta bazında istek sınırları uygular. Redis’te tutulan sayaçlar işlemlere farklı sınırlar koymayı sağlar.",
-        ),
-      ],
-      [
-        "JUnit 5 & Mockito",
-        t(
-          "Unit tests cover creating, reading, updating and deleting movie lists, including the ownership rules that protect them. Docker Compose runs the frontend, API and data services together.",
-          "Birim testleri film listelerinin oluşturulmasını, okunmasını, güncellenmesini, silinmesini ve sahiplik kurallarını kapsar. Docker Compose arayüzü, API’yi ve veri servislerini birlikte çalıştırır.",
-        ),
-      ],
-    ];
+const technical = [
+  [
+    "Java & Spring Boot",
+    t(
+      "I designed the planning workflow and guided coding agents as they built the Spring Boot backend and Next.js dashboard. The backend models projects, tasks and their dependencies. Spring Data JPA connects to PostgreSQL, and Flyway keeps schema changes versioned.",
+      "Planlama akışını tasarladım ve kodlama ajanlarını yönlendirerek Spring Boot tabanlı servisleri ve Next.js panelini geliştirdim. Projeler, görevler ve bağımlılıklar Spring Data JPA aracılığıyla PostgreSQL’de tutuluyor. Veritabanı şemasındaki değişiklikleri Flyway ile yönetiyorum.",
+    ),
+  ],
+  [
+    "Next.js & React Flow",
+    t(
+      "In the TypeScript interface, React Flow draws each task as a node. Follow an incoming edge to see what the task needs, or an outgoing edge to see which other work depends on it.",
+      "TypeScript arayüzünde React Flow her görevi bir düğüm olarak gösterir. Gelen bağlantılar görevin ön koşullarını, giden bağlantılar ise bu görevin tamamlanmasını bekleyen diğer işleri gösterir.",
+    ),
+  ],
+  [
+    t("Model and repository integration", "Model ve depo entegrasyonu"),
+    t(
+      "The planning layer is designed for Ollama and OpenAI-compatible providers. The GitHub activity view separates recorded pull requests from verified merges, so submitting code and integrating it are distinct steps.",
+      "Planlama katmanını Ollama ve OpenAI uyumlu sağlayıcılarla çalışacak şekilde tasarladım. GitHub etkinlik ekranı, açılan birleştirme isteklerini doğrulanmış birleştirmelerden ayrı gösterir. Böylece kodun incelemeye gönderildiği ve projeye dahil edildiği aşamalar ayırt edilir.",
+    ),
+  ],
+];
 ---
 
 <a class="link back" href={pathFor("projects", tr)}>
@@ -79,13 +49,11 @@ const technical = node
 <div class:list={["productIntro", p.images.length > 0 && "split"]}>
   <div>
     <div class="meta">
-      {categories[p.category][i]}
+      {p.categories.map((c) => categories[c][i]).join(" · ")}
       {p.status && <span>{p.status[i]}</span>}
     </div>
     <h1>
-      {p.slug === "penartis" && (
-        <img class="penartisIcon" width="58" height="58" alt="" src="/penartis/logo.png" />
-      )}
+      {p.slug === "penartis" && <img class="penartisIcon" width="58" height="58" alt="" src={p.icon} />}
       {p.name}
     </h1>
     <p class="lead">{p.summary[i]}</p>
@@ -103,7 +71,7 @@ const technical = node
         GitHub <ArrowUpRight size={17} />
       </a>
     ) : (
-      p.category === 1 && (
+      p.categories.includes(1) && (
         <p>{t("No public download available.", "Herkese açık indirme bağlantısı bulunmuyor.")}</p>
       )
     )}
@@ -158,23 +126,16 @@ const technical = node
     </div>
   </section>
 )}
-{movie && (
-  <section>
-    <h2>{t("Request flow", "İstek akışı")}</h2>
-    <div class="flow" dir="ltr">
-      Next.js <span>→</span> Spring Boot REST API <span>→</span> PostgreSQL
-    </div>
-    <p>
-      {t(
-        "Redis handles rate limiting. TMDB supplies film metadata.",
-        "Redis istekleri sınırlar. Film bilgileri TMDB’den gelir.",
-      )}
-    </p>
-  </section>
-)}
+{movie && <Moviva tr={tr} />}
 <section class="split details">
   <div>
-    <h2>{node ? t("From idea to merge", "Fikirden GitHub’a") : t("How it works", "Nasıl çalışır?")}</h2>
+    <h2>
+      {node
+        ? t("From idea to merge", "Fikirden GitHub’a")
+        : movie
+          ? t("Core features", "Temel özellikler")
+          : t("How it works", "Nasıl çalışır?")}
+    </h2>
     <ol>
       {p.features.map((f) => (
         <li>{f[i]}</li>
@@ -196,13 +157,9 @@ const technical = node
     )}
   </div>
 </section>
-{(node || movie) && (
+{node && (
   <section>
-    <h2>
-      {node
-        ? t("Architecture under development", "Geliştirilen mimari")
-        : t("Backend engineering", "Backend geliştirme")}
-    </h2>
+    <h2>{t("Architecture under development", "Geliştirilen mimari")}</h2>
     {technical.map(([name, info]) => (
       <div class="entry">
         <h3>{name}</h3>
@@ -250,10 +207,31 @@ const technical = node
     <Gallery p={p} tr={tr} />
   </div>
 )}
+{movie && (
+  <section class="split">
+    <h2>{t("What I learned", "Projeden öğrendiklerim")}</h2>
+    <div>
+      <p>
+        {t(
+          "Rebuilding the same feature taught me where a rule belongs. A React component can hide the edit button on someone else’s list, but the Java service still has to reject an unauthorized update. I can test that rule without rendering a page.",
+          "Aynı özelliği yeniden geliştirmek, bir kuralı hangi katmanda uygulamam gerektiğini daha iyi anlamamı sağladı. React bileşeni başka bir üyeye ait listede düzenleme düğmesini gizleyebilir. Yine de yetkisiz bir güncellemeyi Java servisinin reddetmesi gerekir. Bu kuralı arayüzü açmadan test edebiliyorum.",
+        )}
+      </p>
+      <p>
+        {t(
+          "That’s why I keep working on Moviva. Each time I learn a new approach, I can try it against a feature I already maintain and check whether the behavior people relied on still holds.",
+          "Moviva’yı geliştirmeye devam etmemin nedeni de bu. Yeni öğrendiğim bir yaklaşımı bakımını üstlendiğim bir özellik üzerinde deneyip kullanıcıların alıştığı davranışın korunup korunmadığını kontrol edebiliyorum.",
+        )}
+      </p>
+    </div>
+  </section>
+)}
 {p.setup.length > 0 && (
   <section class="split">
     <div>
-      <h2>{t("Getting started", "Başlarken")}</h2>
+      <h2>
+        {movie ? t("Run Moviva locally", "Moviva’yı yerelde çalıştırma") : t("Getting started", "Başlarken")}
+      </h2>
       <a class="link" href={source(p) + "#readme"}>
         {t("Project guide", "Proje kılavuzu")}
         <ArrowUpRight size={16} />

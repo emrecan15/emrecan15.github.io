@@ -12,7 +12,7 @@ const { p, tr, compact } = Astro.props;
 const i = tr ? 1 : 0;
 ---
 
-<article class:list={["project", compact && "compact"]} data-category={p.category} data-reveal>
+<article class:list={["project", compact && "compact"]} data-categories={p.categories.join(" ")} data-reveal>
   {!compact &&
     (p.slug === "nodeglide" ? (
       <div class="cinema node-cover">
@@ -25,7 +25,11 @@ const i = tr ? 1 : 0;
     ))}
   <div class="projectcopy">
     <div class="meta">
-      {p.slug === "nodeglide" ? (tr ? "Bitirme projesi" : "Graduation project") : categories[p.category][i]}
+      {p.slug === "nodeglide"
+        ? tr
+          ? "Bitirme projesi"
+          : "Graduation project"
+        : categories[p.categories[0]][i]}
       {p.status && <span>{p.status[i]}</span>}
     </div>
     <h3>

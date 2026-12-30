@@ -8,14 +8,16 @@ export const intro = [
 export const categories = [
   ["Java & Full-Stack", "Java ve Full-Stack"],
   ["Desktop software", "Masaüstü yazılımları"],
-  ["Academic project", "Akademik proje"],
+  ["Academic Projects", "Akademik Projeler"],
 ];
 type Pair = [string, string];
+type Category = 0 | 1 | 2;
 export interface Project {
   slug: string;
   name: string;
   repo?: string;
-  category: 0 | 1 | 2;
+  categories: [Category, ...Category[]];
+  icon?: string;
   stack: string[];
   summary: Pair;
   features: Pair[];
@@ -30,7 +32,7 @@ export const projects: Project[] = [
   {
     slug: "nodeglide",
     name: "NodeGlide",
-    category: 0,
+    categories: [0, 2],
     status: ["In development", "Geliştiriliyor"],
     title: [
       "Planning software projects with AI coding agents",
@@ -100,13 +102,16 @@ export const projects: Project[] = [
   {
     slug: "moviva",
     name: "Moviva",
-    category: 0,
+    status: ["Offline · In development", "Yayında değil · Geliştiriliyor"],
+    categories: [0],
     stack: [
       "Java 17",
       "Spring Boot",
       "PostgreSQL",
       "Redis",
       "Next.js",
+      "React",
+      "Tailwind CSS",
       "Spring Security",
       "Spring Data JPA",
       "Hibernate",
@@ -123,16 +128,20 @@ export const projects: Project[] = [
     ],
     features: [
       [
-        "Search TMDB and add a note about why a film is worth watching.",
-        "TMDB’de film arayın ve izlemeye değer bulduğunuz yönlerini yazın.",
+        "Browse recent recommendations or the most liked films, narrow the results by genre, or search the community catalog by title.",
+        "Son önerilere veya en çok beğenilen filmlere göz atın. Sonuçları türe göre süzün ya da katalogda film adıyla arama yapın.",
       ],
       [
-        "Browse by genre, vote on films and build lists with total running times.",
-        "Türe göre gezinin, oy verin ve toplam süreyi gösteren listeler oluşturun.",
+        "Find a film on TMDB and explain why you recommend it. You can revise your note later. Moviva checks for duplicate entries.",
+        "TMDB’de filmi bulun ve neden önerdiğinizi yazın. Önerinizi sonradan düzenleyebilirsiniz. Moviva aynı filmin tekrar eklenmesini önler.",
       ],
       [
-        "The Turkish Next.js interface calls a stateless REST API built with Java 17 and Spring Boot.",
-        "Türkçe Next.js arayüzü, Java 17 ve Spring Boot ile geliştirilen durum tutmayan REST API’ye bağlanır.",
+        "Read the original recommendation alongside the synopsis and credits. Add your own review in the comments and flag spoilers for other readers.",
+        "Öneriyi film özeti ve oyuncu bilgileriyle birlikte okuyun. Kendi değerlendirmenizi yorumlara ekleyin ve olay örgüsünü açığa çıkaran yorumları işaretleyin.",
+      ],
+      [
+        "Like or dislike a film, then change or undo your vote. Save films to public or private lists and see each list’s total runtime and average rating.",
+        "Filmleri oylayın, oyunuzu değiştirin veya geri alın. Filmleri herkese açık ya da özel listelere kaydedip toplam süreyi ve ortalama puanı görün.",
       ],
     ],
     system: "Docker Compose · TMDB API",
@@ -152,11 +161,19 @@ export const projects: Project[] = [
     ],
     images: [
       ["movies", "Moviva action films and genre filters", "Moviva aksiyon filmleri ve tür filtreleri"],
-      ["home", "Moviva home page", "Moviva ana sayfası"],
+      [
+        "home",
+        "Home page with the latest community recommendations",
+        "Ana sayfada topluluğun son film önerileri",
+      ],
       ["movie-details", "Film synopsis, voting and list controls", "Film özeti, oylama ve liste seçenekleri"],
       ["movie-details2", "Recommendation note and comments", "Öneri yazısı ve yorumlar"],
-      ["recommend", "Searching TMDB for a film", "TMDB üzerinden film arama"],
-      ["recommend2", "Adding a personal recommendation", "Kişisel öneri ekleme"],
+      [
+        "recommend",
+        "TMDB search results with previously recommended titles marked",
+        "TMDB sonuçlarında daha önce önerilmiş filmler",
+      ],
+      ["recommend2", "Writing a recommendation for The Batman", "The Batman için öneri yazma ekranı"],
       ["list", "Personal collection with total runtime", "Toplam süreyi gösteren kişisel liste"],
     ],
     repo: "moviva",
@@ -164,7 +181,8 @@ export const projects: Project[] = [
   {
     slug: "penartis",
     name: "Penartis",
-    category: 1,
+    icon: "/penartis/logo.png",
+    categories: [1],
     stack: ["C#", ".NET 10", "WPF", "Windows Ink"],
     title: ["Screen annotation software for Windows", "Windows için ekran çizim aracı"],
     summary: [
@@ -223,7 +241,7 @@ export const projects: Project[] = [
   {
     slug: "notestudio",
     name: "NoteStudio",
-    category: 1,
+    categories: [1],
     title: ["PDF annotation and handwritten notes", "PDF üzerinde not alma ve el yazısı"],
     summary: [
       "A Windows workspace for annotating PDFs, writing by hand and organizing documents offline.",
@@ -261,7 +279,7 @@ export const projects: Project[] = [
   {
     slug: "car-rental",
     name: "Car Rental Automation",
-    category: 2,
+    categories: [2],
     repo: "car-rental-management-system",
     status: ["Completed", "Tamamlandı"],
     title: ["Car rental management with Windows Forms", "Windows Forms ile araç kiralama yönetimi"],
@@ -301,7 +319,8 @@ export const projects: Project[] = [
   {
     slug: "smart-brightness",
     name: "Smart Brightness",
-    category: 1,
+    icon: "/smart-brightness.webp",
+    categories: [1],
     stack: ["C#", ".NET 10", "WPF"],
     license: "MIT",
     title: ["Screen dimmer for Windows", "Windows ekran karartma aracı"],
@@ -343,7 +362,7 @@ export const projects: Project[] = [
   {
     slug: "studyflow",
     name: "StudyFlow",
-    category: 1,
+    categories: [1],
     status: ["In development", "Geliştiriliyor"],
     title: ["Study planning for Windows", "Windows için çalışma planlayıcı"],
     summary: [
@@ -388,7 +407,7 @@ export const pages = ["", "about", "projects", "software", "certificates", "cont
 export const routes = [...pages, "penartis/privacy", ...projects.map((p) => p.slug)];
 export const pathFor = (slug: string, tr: boolean) => (tr ? "/tr/" : "/") + (slug ? slug + "/" : "");
 export const source = (p: Project) => (p.repo ? github + "/" + p.repo : undefined);
-export const software = projects.filter((p) => p.category === 1 && p.repo);
+export const software = projects.filter((p) => p.categories.includes(1) && p.repo);
 export interface Certificate {
   title: Pair;
   issuer: string;

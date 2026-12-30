@@ -54,6 +54,16 @@ test("public routes have bilingual pairs and download sources are explicit", asy
       assert((await import("node:fs")).existsSync("public/" + name + ".webp"));
     }
 });
+test("project filters share one ordered catalog and software icons exist", async () => {
+  const { projects, software } = await import("../src/data.ts");
+  const { existsSync } = await import("node:fs");
+  const slugs = (category) => projects.filter((p) => p.categories.includes(category)).map((p) => p.slug);
+  assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
+  assert.equal(projects[0].slug, "nodeglide");
+  assert.deepEqual(slugs(0), ["nodeglide", "moviva"]);
+  assert.deepEqual(slugs(2), ["nodeglide", "car-rental"]);
+  for (const app of software) assert(app.icon && existsSync("public" + app.icon));
+});
 test("certificate previews and issuer verification links are paired", async () => {
   const { certificates } = await import("../src/data.ts");
   const { existsSync } = await import("node:fs");

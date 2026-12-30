@@ -1,0 +1,162 @@
+---
+interface Props {
+  tr: boolean;
+}
+const { tr } = Astro.props;
+const t = (en: string, tu: string) => (tr ? tu : en);
+const milestones = [
+  [
+    t("The first version", "İlk sürüm"),
+    t(
+      "I started with a film page that paired the synopsis with a member’s reason for recommending it. I rendered film details with Thymeleaf and built the other pages with HTML, CSS, JavaScript and Bootstrap.",
+      "İlk sürümde film özetini, filmi öneren kişinin yazdığı notla aynı sayfada buluşturdum. Film detaylarını Thymeleaf ile, diğer sayfaları HTML, CSS, JavaScript ve Bootstrap kullanarak hazırladım.",
+    ),
+  ],
+  [
+    t("Public launch", "İlk yayın"),
+    t(
+      "I deployed that version publicly and people used it to discover and recommend films. I later took it offline to revise the application.",
+      "Bu sürümü herkese açtım. Kullanıcılar Moviva üzerinden film keşfetti ve önerilerini paylaştı. Daha sonra uygulamayı gözden geçirip geliştirmek için yayından kaldırdım.",
+    ),
+  ],
+  [
+    t("Rebuilding the frontend", "Arayüzü yeniden geliştirme"),
+    t(
+      "After completing courses in React, Next.js and Tailwind CSS, I rebuilt the interface with those tools. Returning to the same film pages gave me a way to compare both approaches on a familiar problem.",
+      "React, Next.js ve Tailwind CSS eğitimlerini tamamladıktan sonra arayüzü bu teknolojilerle yeniden geliştirdim. Aynı film sayfaları üzerinde çalışmak, iki yaklaşımı doğrudan karşılaştırmamı sağladı.",
+    ),
+  ],
+  [
+    t("Revisiting the backend", "Backend’i gözden geçirme"),
+    t(
+      "I also revised the Java and Spring Boot backend. The current code separates API requests from business rules, including who can edit a list or change a recommendation.",
+      "Java ve Spring Boot ile geliştirdiğim backend’i de iyileştirdim. Güncel sürümde API isteklerini karşılayan katman ile bir listeyi veya öneriyi kimin düzenleyebileceğine karar veren iş kuralları ayrı.",
+    ),
+  ],
+  [
+    t("Ongoing development", "Devam eden çalışmalar"),
+    t(
+      "Moviva remains offline. I return to the project when I have time to put new ideas into practice and improve the existing code.",
+      "Moviva şu anda yayında değil. Fırsat buldukça yeni öğrendiklerimi uygulamak ve mevcut kodu iyileştirmek için projeye geri dönüyorum.",
+    ),
+  ],
+];
+const architecture = [
+  [
+    t("REST API and authentication", "REST API ve kimlik doğrulama"),
+    t(
+      "Next.js forwards browser requests under /api to Spring Boot. Server Components and Server Actions can call the API directly. Spring Security authenticates requests with a JWT from an HttpOnly cookie. The service layer checks ownership before allowing edits.",
+      "Next.js, tarayıcıdan /api yoluna gelen istekleri Spring Boot’a yönlendiriyor. Server Components ve Server Actions ise API’yi doğrudan çağırabiliyor. Spring Security, HttpOnly çerezindeki JWT ile kimliği doğruluyor. Servis katmanı düzenleme öncesinde kaydın sahibini kontrol ediyor.",
+    ),
+  ],
+  [
+    t("From TMDB to PostgreSQL", "TMDB’den PostgreSQL’e"),
+    t(
+      "When a member recommends a title, the backend fetches the film details and credits from TMDB. Spring Data JPA and Hibernate store a local copy in PostgreSQL alongside the member’s note. Other members can then find the film in Moviva’s own catalog.",
+      "Bir üye film önerdiğinde backend, TMDB’den film ve ekip bilgilerini alıyor. Spring Data JPA ve Hibernate aracılığıyla bu bilgileri üyenin notuyla birlikte PostgreSQL’e kaydediyor. Böylece diğer üyeler filmi Moviva’nın kendi kataloğunda bulabiliyor.",
+    ),
+  ],
+  [
+    t("Rate limits and caching", "İstek sınırları ve önbellek"),
+    t(
+      "Redis stores request counters for both global and endpoint-specific limits. Separately, the Redis cache manager is configured to store JSON entries with a default lifetime of 60 minutes.",
+      "Redis hem uygulama genelinde hem de uç nokta bazında istek sayaçlarını tutuyor. Ayrıca Redis önbellek yöneticisinde JSON kayıtları için varsayılan saklama süresi 60 dakika olarak ayarlı.",
+    ),
+  ],
+  [
+    t("Tests and deployment", "Testler ve dağıtım"),
+    t(
+      "JUnit 5 and Mockito tests cover list creation, updates, deletion and ownership rules. The current Docker Compose configuration runs Next.js, Spring Boot, PostgreSQL and Redis together for local use.",
+      "JUnit 5 ve Mockito testleri liste oluşturma, güncelleme, silme ve sahiplik kurallarını kapsıyor. Mevcut Docker Compose yapılandırması Next.js, Spring Boot, PostgreSQL ve Redis’i yerel ortamda birlikte çalıştırıyor.",
+    ),
+  ],
+];
+---
+
+<section class="split">
+  <h2>{t("Why I built Moviva", "Moviva’yı neden geliştirdim?")}</h2>
+  <div>
+    <p>
+      {t(
+        "I often spent more time looking for a film than deciding whether to watch it. A rating told me how much other people liked it, but I wanted to know what stayed with them after the credits.",
+        "İzleyecek ilginç bir film bulmakta sık sık zorlanıyordum. Bir filmin puanı, izleyenlerin onu ne kadar beğendiğini gösteriyordu. Benim asıl merak ettiğim, film bittikten sonra akıllarında ne kaldığıydı.",
+      )}
+    </p>
+    <p>
+      {t(
+        "I built Moviva around that question. Every film enters the catalog through a personal recommendation, so the person browsing has a reason to watch and a place to respond.",
+        "Moviva’yı bu sorudan yola çıkarak geliştirdim. Kataloğa her film bir üyenin kişisel önerisiyle giriyor. Böylece filmi keşfeden kişi hem bir başkasının onu neden önerdiğini okuyabiliyor hem de kendi yorumunu paylaşabiliyor.",
+      )}
+    </p>
+  </div>
+</section>
+<section class="split">
+  <h2>{t("Development journey", "Geliştirme süreci")}</h2>
+  <div class="timeline">
+    {milestones.map(([title, text]) => (
+      <article>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<section>
+  <h2>{t("Frontend evolution", "Arayüzün dönüşümü")}</h2>
+  <div class="evolution">
+    <div>
+      <h3>{t("Original public version", "İlk yayımlanan sürüm")}</h3>
+      <p>Thymeleaf · HTML · CSS · JavaScript · Bootstrap</p>
+    </div>
+    <div>
+      <h3>{t("Rebuilt interface", "Yenilenen arayüz")}</h3>
+      <p>React · Next.js · Tailwind CSS · JavaScript (JSX)</p>
+    </div>
+  </div>
+  <p class="direction">
+    {t(
+      "The public repository currently uses JavaScript and JSX. TypeScript is a possible next step for checking the data passed between the API and React components.",
+      "Herkese açık depoda şu anda JavaScript ve JSX kullanılıyor. API ile React bileşenleri arasındaki veri tiplerini denetlemek için TypeScript’e geçiş bir sonraki adım olabilir.",
+    )}
+  </p>
+</section>
+<section>
+  <h2>{t("Backend architecture", "Backend mimarisi")}</h2>
+  <div class="flow" dir="ltr">
+    Next.js <span>→</span> Spring Boot REST API <span>→</span> PostgreSQL
+  </div>
+  {architecture.map(([title, text]) => (
+    <div class="entry">
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
+  ))}
+</section>
+<style>
+  .evolution {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin: 30px 0 20px;
+  }
+  .evolution div {
+    border-left: 2px solid var(--soft);
+    padding-left: 20px;
+  }
+  .evolution div + div {
+    border-color: var(--accent);
+  }
+  .evolution h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+  .direction {
+    font-size: 15px;
+    max-width: 85ch;
+  }
+  @media (max-width: 850px) {
+    .evolution {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
