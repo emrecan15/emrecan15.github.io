@@ -46,7 +46,7 @@ test("public routes have bilingual pairs and download sources are explicit", asy
   for (const slug of routes) assert.equal(pathFor(slug, true), "/tr" + pathFor(slug, false));
   assert.deepEqual(
     software.map((p) => p.repo),
-    ["penflow", "smart-brightness"],
+    ["penartis", "smart-brightness"],
   );
   for (const p of projects)
     for (const [name, en, tr] of p.images) {

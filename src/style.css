@@ -677,9 +677,46 @@ footer {
 .cover.moviva {
   background: #ae5839;
 }
-.cover.penflow {
-  background: #626384;
-  aspect-ratio: 1.15;
+.penartisIcon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.25em;
+  width: 1em;
+  height: 1em;
+}
+.penartisVideo {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  background: #17181c;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.penartisClips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 26px;
+  margin-top: 24px;
+}
+.penartisClips figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.penartisPolicy {
+  max-width: 72ch;
+  padding: 40px 0 70px;
+  overflow-wrap: anywhere;
+}
+.penartisPolicy h2 {
+  font-size: 1.4rem;
+  margin: 32px 0 10px;
+}
+.penartisPolicy p {
+  margin: 12px 0;
+}
+.penartisPolicy a {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .cover.smart-brightness {
   background: #456c88;

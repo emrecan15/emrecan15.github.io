@@ -2,6 +2,7 @@
 import { ArrowRight, ArrowUpRight, Globe, MapPin, Moon, Sun, Menu, ArrowUp } from "@lucide/astro";
 import Social from "../Social.astro";
 import Skills from "../Skills.astro";
+import Policy from "../Policy.astro";
 import Product from "../Product.astro";
 import About from "../About.astro";
 import Download from "../Download.astro";
@@ -67,11 +68,21 @@ const summaries = [
     "İstanbul’da Java ve full-stack geliştirme üzerine çalışan Emre Can’a LinkedIn veya GitHub üzerinden ulaşın.",
   ),
 ];
-const title = home
-  ? "Emre Can — " + role[i]
-  : (p ? p.name + " – " + p.title[i] : nav[pages.indexOf(slug)]) + " | Emre Can · " + role[i];
-const description = p?.summary[i] ?? summaries[pages.indexOf(slug)];
-const share = absolute("/share-" + (p?.images.length || p?.slug === "nodeglide" ? p.slug : "emre") + ".jpg");
+const privacy = slug === "penartis/privacy";
+const title = privacy
+  ? t("Penartis privacy policy", "Penartis gizlilik politikası")
+  : home
+    ? "Emre Can — " + role[i]
+    : (p ? p.name + " – " + p.title[i] : nav[pages.indexOf(slug)]) + " | Emre Can · " + role[i];
+const description = privacy
+  ? t(
+      "How Penartis handles your drawings, screenshots, settings and diagnostics on Windows.",
+      "Penartis’in Windows üzerinde çizimlerinizi, ekran görüntülerinizi, ayarlarınızı ve tanılama kayıtlarınızı nasıl işlediğini öğrenin.",
+    )
+  : (p?.summary[i] ?? summaries[pages.indexOf(slug)]);
+const share = privacy
+  ? absolute("/share-penartis.jpg")
+  : absolute("/share-" + (p?.images.length || p?.slug === "nodeglide" ? p.slug : "emre") + ".jpg");
 const person = {
   "@type": "Person",
   name: "Emre Can",
@@ -110,7 +121,7 @@ const schema = {
     : [person, { "@type": "WebSite", name: "Emre Can", url: absolute("/"), inLanguage: ["en", "tr"] }],
 };
 const heading = nav[pages.indexOf(slug)];
-const active = p ? "projects" : slug;
+const active = p || privacy ? "projects" : slug;
 const available = await Promise.all(
   (slug === "software" ? software : []).map(async (item) => ({ item, r: await latest(item) })),
 );
@@ -368,6 +379,7 @@ available.sort((a, b) => Number(!!b.r.setup || !!b.r.portable) - Number(!!a.r.se
           />
         </div>
       )}
+      {privacy && <Policy tr={tr} />}
       {p && <Product p={p} tr={tr} />}
     </main>
     <footer>

@@ -82,10 +82,22 @@ const technical = node
       {categories[p.category][i]}
       {p.status && <span>{p.status[i]}</span>}
     </div>
-    <h1>{p.name}</h1>
+    <h1>
+      {p.slug === "penartis" && (
+        <img class="penartisIcon" width="58" height="58" alt="" src="/penartis/logo.png" />
+      )}
+      {p.name}
+    </h1>
     <p class="lead">{p.summary[i]}</p>
     {app ? (
-      <Download p={p} tr={tr} />
+      <>
+        <Download p={p} tr={tr} />
+        {p.slug === "penartis" && (
+          <a class="link" href={pathFor("penartis/privacy", tr)}>
+            {t("Privacy policy", "Gizlilik politikası")}
+          </a>
+        )}
+      </>
     ) : p.repo ? (
       <a class="link" href={source(p)}>
         GitHub <ArrowUpRight size={17} />
@@ -96,7 +108,20 @@ const technical = node
       )
     )}
   </div>
-  {p.images.length ? (
+  {p.slug === "penartis" ? (
+    <video
+      class="penartisVideo"
+      aria-label={t(
+        "Penartis trailer, silent with English titles",
+        "Penartis tanıtımı, sessiz ve İngilizce başlıklı",
+      )}
+      controls
+      playsinline
+      preload="none"
+      poster="/penartis/trailer.webp"
+      src="/penartis/penartis.mp4"
+    ></video>
+  ) : p.images.length ? (
     <a href="#screens" class:list={["cover", p.slug]}>
       <img src={"/" + p.images[0][0] + ".webp"} alt={p.images[0][i + 1]} />
     </a>
@@ -186,6 +211,40 @@ const technical = node
     ))}
   </section>
 )}
+{p.slug === "penartis" && (
+  <section>
+    <h2>{t("See the tools in action", "Araçları kullanırken")}</h2>
+    <div class="penartisClips">
+      {[
+        ["draw", 0],
+        ["shapes", 1],
+        ["present", 3],
+        ["boards", 5],
+        ["style", 6],
+      ].map(([name, k]) => {
+        const [id, en, tu] = p.images[Number(k)];
+        return (
+          <figure>
+            <video
+              aria-label={tr ? tu : en}
+              controls
+              loop
+              muted
+              playsinline
+              preload="none"
+              poster={"/" + id + ".webp"}
+              class="penartisVideo"
+            >
+              <source src={"/penartis/" + name + ".webm"} type="video/webm" />
+              <source src={"/penartis/" + name + ".mp4"} type="video/mp4" />
+            </video>
+            <figcaption>{tr ? tu : en}</figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}
 {p.images.length > 0 && (
   <div id="screens">
     <Gallery p={p} tr={tr} />
@@ -201,11 +260,11 @@ const technical = node
       </a>
     </div>
     <ol>
-      {p.slug === "penflow" && release?.setup && (
+      {p.slug === "penartis" && release?.setup && (
         <li>
           {t(
-            "Run the installer or extract the portable archive and launch penflow.exe.",
-            "Yükleyiciyi çalıştırın veya taşınabilir arşivi çıkarıp penflow.exe dosyasını açın.",
+            "Run the installer or extract the portable archive and launch penartis.exe.",
+            "Yükleyiciyi çalıştırın veya taşınabilir arşivi çıkarıp penartis.exe dosyasını açın.",
           )}
         </li>
       )}

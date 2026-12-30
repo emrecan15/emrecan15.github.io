@@ -1,0 +1,16 @@
+---
+import { Content as English } from "./penartis-en.md";
+import { Content as Turkish } from "./penartis-tr.md";
+import { pathFor } from "./data";
+interface Props {
+  tr: boolean;
+}
+const { tr } = Astro.props;
+---
+
+<article class="penartisPolicy">
+  <a class="link back" href={pathFor("penartis", tr)}>
+    ← Penartis
+  </a>
+  {tr ? <Turkish /> : <English />}
+</article>

@@ -162,8 +162,8 @@ export const projects: Project[] = [
     repo: "moviva",
   },
   {
-    slug: "penflow",
-    name: "PenFlow",
+    slug: "penartis",
+    name: "Penartis",
     category: 1,
     stack: ["C#", ".NET 10", "WPF", "Windows Ink"],
     title: ["Screen annotation software for Windows", "Windows için ekran çizim aracı"],
@@ -196,28 +196,29 @@ export const projects: Project[] = [
     system: "Windows 10 / 11 · x64",
     setup: [
       [
-        "To build from source, install the .NET 10 SDK and clone the repository.",
-        "Kaynaktan derlemek için .NET 10 SDK’yı yükleyin ve depoyu klonlayın.",
+        "Press Alt + Shift + D to draw. Press Alt + Shift + M to return to mouse mode.",
+        "Çizmek için Alt + Shift + D, fare moduna dönmek için Alt + Shift + M tuşlarına basın.",
       ],
       [
-        "Run dotnet run --project src/penflow -c Release from the project root. Enable Windows Ink in your tablet driver for pressure sensitivity.",
-        "Kök dizinde dotnet run --project src/penflow -c Release komutunu çalıştırın. Basınç duyarlılığı için tablet sürücüsünden Windows Ink’i açın.",
+        "For pen pressure, enable Windows Ink in your tablet driver. Adjust the curve in Settings → Pen & tablet.",
+        "Kalem basıncı için tablet sürücünüzden Windows Ink’i etkinleştirin. Ayarlar bölümünde kalem basınç eğrisini düzenleyin.",
       ],
       [
-        "Press Alt + Shift + D to toggle drawing. Customize shortcuts in Settings.",
-        "Alt + Shift + D ile çizim moduna geçin. Kısayolları ayarlardan değiştirebilirsiniz.",
+        "Save your work as a PNG before exiting from the tray. The unsigned installer may trigger a Windows SmartScreen warning.",
+        "Bildirim alanından çıkmadan önce çalışmanızı PNG olarak kaydedin. İmzasız yükleyici Windows SmartScreen uyarısı verebilir.",
       ],
     ],
     images: [
-      ["tablet", "PenFlow cursor and pressure curve settings", "PenFlow imleç ve basınç eğrisi ayarları"],
-      ["pen", "Pen colors and stroke controls", "Kalem renkleri ve çizgi ayarları"],
-      ["toolbar", "Drawing toolbar", "Çizim araç çubuğu"],
-      ["settings3", "Shape recognition and presentation controls", "Şekil tanıma ve sunum ayarları"],
-      ["settings4", "Drawing mode and tool shortcuts", "Çizim modu ve araç kısayolları"],
-      ["settings1", "Theme and toolbar preferences", "Tema ve araç çubuğu tercihleri"],
-      ["settings0", "Startup and language preferences", "Başlangıç ve dil tercihleri"],
+      ["penartis/01-annotate", "Draw and highlight on slides", "Slaytlarda çizim ve vurgulama"],
+      ["penartis/02-shapes", "Hold to turn strokes into shapes", "Basılı tutarak şekil oluşturma"],
+      ["penartis/03-lasso", "Move a selection with the lasso", "Kementle seçimi taşıma"],
+      ["penartis/04-spotlight", "Spotlight on a chart", "Grafikte spot ışığı"],
+      ["penartis/05-whiteboard", "Sketch a process on the whiteboard", "Beyaz tahtada süreç şeması"],
+      ["penartis/06-blackboard", "Explain an orbit on the blackboard", "Kara tahtada yörünge çizimi"],
+      ["penartis/07-appearance", "Custom accent colors", "Özel vurgu renkleri"],
+      ["penartis/08-pen-tablet", "Pen pressure curve and test pad", "Kalem basınç eğrisi ve test alanı"],
     ],
-    repo: "penflow",
+    repo: "penartis",
   },
   {
     slug: "notestudio",
@@ -384,7 +385,7 @@ export const projects: Project[] = [
   },
 ];
 export const pages = ["", "about", "projects", "software", "certificates", "contact"];
-export const routes = [...pages, ...projects.map((p) => p.slug)];
+export const routes = [...pages, "penartis/privacy", ...projects.map((p) => p.slug)];
 export const pathFor = (slug: string, tr: boolean) => (tr ? "/tr/" : "/") + (slug ? slug + "/" : "");
 export const source = (p: Project) => (p.repo ? github + "/" + p.repo : undefined);
 export const software = projects.filter((p) => p.category === 1 && p.repo);
