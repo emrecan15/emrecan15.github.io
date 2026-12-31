@@ -16,7 +16,7 @@ const t = (a: string, b: string) => (tr ? b : a);
     {p.system}
     {r.version && " · " + r.version}
   </strong>
-  {!r.setup && !r.portable && (
+  {!p.storeUrl && !r.setup && !r.portable && (
     <p>
       {r.status === "missing"
         ? t("No stable release has been published yet.", "Henüz kararlı sürüm yayımlanmadı.")
@@ -24,8 +24,14 @@ const t = (a: string, b: string) => (tr ? b : a);
     </p>
   )}
   <div class="buttons">
+    {p.storeUrl && (
+      <a class="primary" href={p.storeUrl}>
+        {t("Get it from Microsoft Store", "Microsoft Store’dan edinin")}
+        <ArrowUpRight size={17} />
+      </a>
+    )}
     {r.setup && (
-      <a class="primary" href={r.setup}>
+      <a class:list={[!p.storeUrl && "primary"]} href={r.setup}>
         <Download size={17} />
         {t("Windows installer", "Windows yükleyicisi")}
       </a>

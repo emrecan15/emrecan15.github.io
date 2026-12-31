@@ -16,6 +16,7 @@ export interface Project {
   slug: string;
   name: string;
   repo?: string;
+  storeUrl?: string;
   categories: [Category, ...Category[]];
   icon?: string;
   stack: string[];
@@ -183,11 +184,12 @@ export const projects: Project[] = [
     name: "Penartis",
     icon: "/penartis/logo.png",
     categories: [1],
+    storeUrl: "https://apps.microsoft.com/detail/9p8wnpmg1zb7",
     stack: ["C#", ".NET 10", "WPF", "Windows Ink"],
     title: ["Screen annotation software for Windows", "Windows için ekran çizim aracı"],
     summary: [
-      "A native Windows app for drawing over your screen with a mouse or pressure-sensitive graphics tablet.",
-      "Fare veya basınca duyarlı grafik tabletle ekran üzerine çizim yapabileceğiniz bir Windows uygulaması.",
+      "Draw over your screen with a mouse or pressure-sensitive graphics tablet. This Windows desktop app is now available on the Microsoft Store.",
+      "Fare veya basınca duyarlı grafik tabletle ekran üzerine çizin. Bu Windows masaüstü uygulaması artık Microsoft Store’da.",
     ],
     features: [
       [
